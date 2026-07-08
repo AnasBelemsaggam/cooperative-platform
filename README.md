@@ -64,6 +64,8 @@ Current endpoints:
 - `POST /api/cooperative-requests` — submit a cooperative creation request.
 - `GET /api/cooperative-requests/{id}` — request details for administrative review.
 - `PUT /api/cooperative-requests/{id}/status` — update administrative status.
+- `GET /api/cooperative-requests/{id}/documents` — request document checklist.
+- `PUT /api/cooperative-requests/{id}/documents` — update one document checklist status.
 
 Example stand application body:
 

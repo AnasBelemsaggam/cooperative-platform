@@ -6,7 +6,11 @@ vendor/
 .env.local
 coverage/
 *.tmp
+*.tsbuildinfo
+.phpunit.result.cache
 storage/logs/*.log
 storage/cache/*
 !storage/logs/.gitkeep
 !storage/cache/.gitkeep
+apps/backend/storage/uploads/*
+!apps/backend/storage/uploads/.gitkeep

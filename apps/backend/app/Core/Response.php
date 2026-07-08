@@ -21,6 +21,19 @@ final class Response
         );
     }
 
+    public static function file(string $path, string $downloadName, string $contentType): self
+    {
+        return new self(
+            file_get_contents($path) ?: '',
+            200,
+            [
+                'Content-Type' => $contentType,
+                'Content-Disposition' => 'inline; filename="' . addslashes($downloadName) . '"',
+                'Content-Length' => (string) filesize($path),
+            ],
+        );
+    }
+
     public function send(): void
     {
         http_response_code($this->status);
@@ -31,4 +44,3 @@ final class Response
         echo $this->content;
     }
 }
-

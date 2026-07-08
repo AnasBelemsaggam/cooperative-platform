@@ -12,6 +12,7 @@ final class Request
         private readonly array $query = [],
         private readonly array $body = [],
         private readonly array $params = [],
+        private readonly array $files = [],
     ) {}
 
     public static function capture(): self
@@ -25,12 +26,14 @@ final class Request
             rtrim($path, '/') ?: '/',
             $_GET,
             is_array($body) ? $body : $_POST,
+            [],
+            $_FILES,
         );
     }
 
     public function withParams(array $params): self
     {
-        return new self($this->method, $this->path, $this->query, $this->body, $params);
+        return new self($this->method, $this->path, $this->query, $this->body, $params, $this->files);
     }
 
     public function param(string $key, mixed $default = null): mixed
@@ -42,5 +45,10 @@ final class Request
     {
         $input = array_merge($this->query, $this->body);
         return $key === null ? $input : ($input[$key] ?? $default);
+    }
+
+    public function file(string $key): ?array
+    {
+        return isset($this->files[$key]) && is_array($this->files[$key]) ? $this->files[$key] : null;
     }
 }

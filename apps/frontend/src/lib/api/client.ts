@@ -6,7 +6,7 @@ class ApiClient {
   }
 
   post<T>(path: string, body: unknown): Promise<T> {
-    return this.request<T>(path, { method: "POST", body: JSON.stringify(body) });
+    return this.request<T>(path, { method: "POST", body: body instanceof FormData ? body : JSON.stringify(body) });
   }
 
   put<T>(path: string, body: unknown): Promise<T> {
@@ -14,9 +14,10 @@ class ApiClient {
   }
 
   private async request<T>(path: string, init: RequestInit): Promise<T> {
+    const isFormData = init.body instanceof FormData;
     const response = await fetch(`${API_URL}${path}`, {
       ...init,
-      headers: { "Content-Type": "application/json", ...init.headers },
+      headers: isFormData ? init.headers : { "Content-Type": "application/json", ...init.headers },
     });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.message ?? "API request failed");

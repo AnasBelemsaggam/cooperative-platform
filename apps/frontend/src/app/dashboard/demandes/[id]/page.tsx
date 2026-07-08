@@ -1,13 +1,21 @@
 import { notFound } from "next/navigation";
+import { DocumentChecklist } from "@/features/dashboard/components/document-checklist";
 import { RequestStatusForm } from "@/features/dashboard/components/request-status-form";
 import { api } from "@/lib/api/client";
-import type { ApiResponse, CooperativeRequest } from "@/types/api";
+import type { ApiResponse, CooperativeRequest, RequestDocumentChecklist } from "@/types/api";
 
 const statusLabels: Record<string, string> = {
   submitted: "Déposée",
   under_review: "En traitement",
   approved: "Approuvée",
   rejected: "Rejetée",
+};
+
+const emptyChecklist: RequestDocumentChecklist = {
+  items: [],
+  progress: 0,
+  complete: 0,
+  total: 0,
 };
 
 function formatDate(value?: string | null) {
@@ -24,14 +32,22 @@ async function getRequest(id: string): Promise<CooperativeRequest | null> {
   }
 }
 
+async function getChecklist(id: string): Promise<RequestDocumentChecklist> {
+  try {
+    const response = await api.get<ApiResponse<RequestDocumentChecklist>>(`/cooperative-requests/${id}/documents`);
+    return response.data;
+  } catch {
+    return emptyChecklist;
+  }
+}
+
 export default async function RequestDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const request = await getRequest(id);
+  const [request, checklist] = await Promise.all([getRequest(id), getChecklist(id)]);
 
   if (!request) notFound();
 
   const payload = request.payload;
-  const documents = payload?.documentsReady ?? [];
 
   return <div className="review-page">
     <header className="subpage-header">
@@ -78,10 +94,7 @@ export default async function RequestDetailsPage({ params }: { params: Promise<{
           <p>{request.description || payload?.activityDescription || "Aucune description fournie."}</p>
         </section>
 
-        <section className="review-card wide">
-          <h2>Documents prêts</h2>
-          {documents.length ? <div className="review-documents">{documents.map(document => <span key={document}>✓ {document}</span>)}</div> : <p>Aucun document coché pour le moment.</p>}
-        </section>
+        <DocumentChecklist requestId={request.id} checklist={checklist} />
       </div>
     </main>
   </div>;

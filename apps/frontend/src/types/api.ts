@@ -56,3 +56,21 @@ export interface CooperativeRequest {
   createdAt?: string | null;
   updatedAt?: string | null;
 }
+
+export interface RequestDocument {
+  id: number | null;
+  code: string;
+  label: string;
+  filePath: string | null;
+  hasFile: boolean;
+  downloadUrl: string | null;
+  status: "missing" | "received" | "valid" | "needs_correction" | string;
+  uploadedAt: string | null;
+}
+
+export interface RequestDocumentChecklist {
+  items: RequestDocument[];
+  progress: number;
+  complete: number;
+  total: number;
+}

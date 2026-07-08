@@ -1,1 +1,1 @@
-{"version":2,"defects":[],"times":{"Tests\\Unit\\RequestTest::testItReadsInputFromBody":0.009}}
+{"version":2,"defects":[],"times":{"Tests\\Unit\\RequestTest::testItReadsInputFromBody":0.006}}
