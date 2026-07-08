@@ -1,0 +1,23 @@
+
+> cooperative-frontend@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.20
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.10:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.3s
+ ○ Compiling / ...
+ ✓ Compiled / in 3.5s (540 modules)
+ GET / 200 in 4081ms
+ ○ Compiling /expositions ...
+ ✓ Compiled /expositions in 806ms (528 modules)
+ GET /expositions 200 in 1106ms
+ GET / 200 in 137ms
+ GET /expositions 200 in 75ms
+ GET / 200 in 247ms
+ GET /expositions 200 in 99ms
+ GET / 200 in 155ms
+ ✓ Compiled /creer in 382ms (531 modules)
+ GET /creer 200 in 683ms

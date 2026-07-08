@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+vendor/
+.env
+.env.local
+coverage/
+*.tmp
+storage/logs/*.log
+storage/cache/*
+!storage/logs/.gitkeep
+!storage/cache/.gitkeep
