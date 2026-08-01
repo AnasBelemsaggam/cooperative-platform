@@ -1,0 +1,188 @@
+\chapter{Analyse des besoins et cahier des charges}
+\minitoc
+\thispagestyle{MyStyle}
+\clearpage
+\section{Introduction}
+L'analyse des besoins définit le périmètre utile du projet et évite de développer des fonctions sans lien avec le problème. Elle distingue les acteurs, leurs droits, les scénarios attendus et les qualités globales du système.
+
+\section{Problématique détaillée}
+Le parcours d'une coopérative combine information, constitution d'un dossier, transmission de pièces, échanges avec l'administration et recherche d'opportunités. Lorsque ces dimensions sont traitées séparément, l'utilisateur perd la vision d'ensemble. L'administrateur, quant à lui, doit reconstituer l'historique et vérifier manuellement l'état de chaque document.
+
+La problématique technique consiste donc à construire un système multi-rôles dans lequel les données restent cohérentes, les fichiers sont contrôlés, les actions sensibles sont protégées et l'interface s'adapte au français comme à l'arabe. La solution doit aussi fonctionner sur mobile, éviter les messages techniques et préserver une identité visuelle professionnelle.
+
+\section{Objectifs du projet}
+• Centraliser les informations et les ressources utiles à la création et au suivi d'une coopérative.
+
+• Permettre à une coopérative authentifiée de créer, modifier et supprimer ses propres demandes.
+
+• Associer à chaque demande une référence lisible de type COOP-AAAAMMJJ-NNNN.
+
+• Organiser le téléversement et le contrôle des documents requis.
+
+• Offrir à l'administration une vision synthétique et des actions de validation.
+
+• Maintenir un historique des changements et des observations.
+
+• Notifier les acteurs concernés sans exposer les données d'une autre coopérative.
+
+• Valoriser les documents officiels, expositions et produits régionaux.
+
+• Assurer une expérience bilingue, responsive et exploitable en démonstration.
+
+\section{Solution proposée}
+Taâwoun est organisée autour d'un portail public et de deux espaces protégés. Le portail présente la mission du service, les étapes, les documents utiles, les expositions et les produits. L'espace coopérative regroupe la création de demande, le suivi du dossier, le téléversement des pièces, les messages et le profil. L'espace administration centralise les demandes, les indicateurs, les contenus et les comptes internes.
+
+\begin{tcolorbox}[colback=TaawounLight,colframe=TaawounGreen,boxrule=0.5pt,arc=2mm]
+Principe UX
+Afficher une action compréhensible plutôt qu'un état technique : « Statut mis à jour », « Document téléversé », « À corriger », ou « Aucune action requise ».
+\end{tcolorbox}
+\section{Acteurs du système}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.62cm}|>{\raggedright\arraybackslash}p{3.98cm}|>{\raggedright\arraybackslash}p{8.20cm}|}
+\caption{Acteurs du système}\label{tab:auto-97422}\\
+\hline
+\textbf{Acteur} & \textbf{Objectif} & \textbf{Principaux droits} \\ \hline
+Visiteur & Comprendre l'offre d'accompagnement & Consulter les pages publiques, documents, expositions et produits \\ \hline
+Utilisateur coopérative & Déposer et suivre son dossier & Créer un compte, gérer ses demandes, téléverser ses documents, lire ses notifications \\ \hline
+Administrateur & Examiner et piloter les dossiers & Changer les statuts, contrôler les pièces, gérer les contenus, administrateurs et exports \\ \hline
+\end{longtable}
+\section{Description détaillée des cas d'utilisation}
+Les cas d'utilisation suivants décrivent les scénarios essentiels du système. Ils précisent les acteurs, les conditions d'exécution, le déroulement nominal et les situations alternatives afin de rendre les exigences vérifiables.
+
+\subsection{Soumettre une demande de coopérative}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\columncolor{TaawounLight}}p{3.2cm}|X|}\hline
+\textbf{Acteur principal} & Utilisateur représentant une coopérative. \\ \hline
+\textbf{Préconditions} & Compte actif, utilisateur authentifié et aucune soumission concurrente en cours. \\ \hline
+\textbf{Scénario nominal} & 1. L'utilisateur ouvre le formulaire. 2. Il renseigne les informations obligatoires. 3. Le système valide les données. 4. La demande est enregistrée. 5. Une référence COOP lisible est générée et affichée. \\ \hline
+\textbf{Alternatives / exceptions} & Les champs invalides sont signalés sans effacer les données saisies. Un double clic ne crée pas de seconde demande. \\ \hline
+\textbf{Postconditions} & La demande appartient à l'utilisateur, possède un statut initial et apparaît dans « Mon dossier ». \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Déposer ou corriger un document}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\columncolor{TaawounLight}}p{3.2cm}|X|}\hline
+\textbf{Acteur principal} & Utilisateur représentant une coopérative. \\ \hline
+\textbf{Préconditions} & Utilisateur authentifié, demande existante et document demandé dans la checklist. \\ \hline
+\textbf{Scénario nominal} & 1. L'utilisateur sélectionne la pièce. 2. Le frontend vérifie le format et la taille. 3. Le fichier est envoyé avec progression. 4. Le backend contrôle à nouveau le fichier. 5. La pièce apparaît avec son statut. \\ \hline
+\textbf{Alternatives / exceptions} & Un fichier non autorisé ou supérieur à 5 Mo est refusé avec un message compréhensible. Une pièce à corriger peut être remplacée. \\ \hline
+\textbf{Postconditions} & Le document est rattaché à la bonne demande et devient disponible pour le contrôle administratif. \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Examiner une demande}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\columncolor{TaawounLight}}p{3.2cm}|X|}\hline
+\textbf{Acteur principal} & Administrateur. \\ \hline
+\textbf{Préconditions} & Compte administrateur actif et demande accessible depuis le tableau de bord. \\ \hline
+\textbf{Scénario nominal} & 1. L'administrateur consulte les informations et les pièces. 2. Il valide les documents conformes ou marque les pièces manquantes. 3. Il ajoute une observation si nécessaire. 4. Il modifie le statut du dossier. \\ \hline
+\textbf{Alternatives / exceptions} & Une demande incomplète est retournée pour correction. Une action non autorisée est rejetée par l'API. \\ \hline
+\textbf{Postconditions} & Le statut, la note et l'historique sont enregistrés ; la coopérative reçoit une notification. \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Gérer une exposition}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\columncolor{TaawounLight}}p{3.2cm}|X|}\hline
+\textbf{Acteur principal} & Administrateur. \\ \hline
+\textbf{Préconditions} & Compte administrateur actif. \\ \hline
+\textbf{Scénario nominal} & 1. L'administrateur saisit les informations françaises et, si disponibles, arabes. 2. Il joint éventuellement une image JPG, PNG ou WebP. 3. L'API valide et enregistre l'événement. 4. La carte devient visible sur la page publique. \\ \hline
+\textbf{Alternatives / exceptions} & Sans image, seule la carte concernée conserve son cadre coloré. Les images des autres événements restent inchangées. \\ \hline
+\textbf{Postconditions} & L'exposition peut être consultée publiquement puis modifiée ou supprimée par un administrateur. \\ \hline
+\end{tabularx}
+\end{table}
+\section{Besoins fonctionnels}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.04cm}|>{\raggedright\arraybackslash}p{10.76cm}|}
+\caption{Besoins fonctionnels par module}\label{tab:auto-44062}\\
+\hline
+\textbf{Module} & \textbf{Exigence principale} \\ \hline
+Site public & Présenter l'accompagnement, les coordonnées, les étapes et les accès principaux. \\ \hline
+Authentification & Inscription coopérative, connexion, déconnexion vers l'accueil et séparation des rôles. \\ \hline
+Création de demande & Saisie contrôlée, conservation des valeurs, blocage du double envoi et référence de suivi. \\ \hline
+Mon dossier & Sélection de la demande, statut, prochaine étape, note admin, modification et suppression. \\ \hline
+Documents & Checklist obligatoire, PDF/JPG/PNG, maximum 5 Mo, progression et remplacement. \\ \hline
+Tableau de bord admin & Indicateurs, recherche, filtres, activité récente et raccourcis de gestion. \\ \hline
+Gestion des demandes & Consultation détaillée, changement de statut, note et historique. \\ \hline
+Validation documentaire & Marquer manquant, reçu, valide ou à corriger, avec commentaire. \\ \hline
+Documents utiles & Ajouter, modifier, supprimer et télécharger des PDF officiels. \\ \hline
+Expositions & CRUD, contenu FR/AR, image facultative et candidature publique. \\ \hline
+Produits locaux & Présenter des filières et données régionales dans un objectif de valorisation. \\ \hline
+Notifications & Compteur non lu, filtrage par propriétaire, lecture individuelle ou globale. \\ \hline
+Export Excel & Exporter une demande ou une vue consolidée lisible dans Excel. \\ \hline
+Gestion des administrateurs & Créer et supprimer des comptes internes selon les règles définies. \\ \hline
+Bilinguisme & Bouton de langue, RTL, absence de flash français et nombres/téléphones non inversés. \\ \hline
+\end{longtable}
+\section{Besoins non fonctionnels}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.46cm}|>{\raggedright\arraybackslash}p{11.34cm}|}
+\caption{Besoins non fonctionnels}\label{tab:auto-2627}\\
+\hline
+\textbf{Catégorie} & \textbf{Exigences} \\ \hline
+Sécurité & Authentification par jeton, mots de passe hachés, contrôle des rôles, contrôle de propriété, validation des fichiers. \\ \hline
+Performance & Pages optimisées, appels API ciblés, build de production et chargements explicites. \\ \hline
+Utilisabilité & Messages simples, actions visibles, références lisibles, navigation cohérente. \\ \hline
+Maintenabilité & Séparation frontend/backend, architecture MVC, services, repositories et migrations. \\ \hline
+Responsive & Affichage adapté aux écrans desktop, tablette et mobile. \\ \hline
+Intégrité & Clés étrangères, valeurs de statut contrôlées, relations entre demandes et documents. \\ \hline
+Accessibilité bilingue & Contenu FR/AR, sens RTL, persistance de langue et téléphone en LTR. \\ \hline
+\end{longtable}
+\section{Contraintes du projet}
+• Durée limitée du stage et nécessité de prioriser le parcours principal.
+
+• Utilisation de Microsoft SQL Server et dépendance aux pilotes SQLSRV/PDO\_SQLSRV pour PHP.
+
+• Séparation des processus de développement Next.js et PHP.
+
+• Stockage local des fichiers dans la version de démonstration.
+
+• Nécessité de préserver les données existantes lors des migrations successives.
+
+• Qualité variable de la connexion et importance du mobile dans le contexte visé.
+
+• Absence d'un service d'envoi d'e-mails transactionnels dans le périmètre actuel.
+
+\section{Planning prévisionnel}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.63cm}|>{\raggedright\arraybackslash}p{7.35cm}|>{\raggedright\arraybackslash}p{5.82cm}|}
+\caption{Planning prévisionnel du stage}\label{tab:auto-50490}\\
+\hline
+\textbf{Semaine} & \textbf{Activités principales} & \textbf{Livrables} \\ \hline
+Semaine 1 & Analyse du contexte, recueil des besoins, définition des rôles et modélisation initiale. & Cahier des charges, cas d'utilisation, schéma de données. \\ \hline
+Semaine 2 & Mise en place du frontend, de l'API PHP MVC, de SQL Server et de l'authentification. & Architecture opérationnelle et comptes utilisateurs. \\ \hline
+Semaine 3 & Demandes, documents, suivi, administration, statuts et export Excel. & Cycle principal fonctionnel. \\ \hline
+Semaine 4 & Expositions, contenus, bilinguisme, notifications, responsive, corrections et build. & Version de démonstration et documentation. \\ \hline
+\end{longtable}
+Ce planning représente une organisation synthétique sur un mois. Dans le déroulement réel, plusieurs améliorations ont été ajoutées de manière itérative après observation des interfaces : navigation mobile, qualité de l'arabe, images d'exposition, prévention du double envoi, messages d'action et notifications coopératives.
+
+\section{Critères d'acceptation}
+• Une coopérative ne consulte et ne modifie que ses propres demandes.
+
+• Un administrateur peut traiter le dossier sans créer une demande à la place d'une coopérative.
+
+• Une demande créée fournit une référence utilisateur et reste modifiable.
+
+• Les documents invalides ou trop volumineux sont refusés avec une explication.
+
+• Une correction administrative apparaît dans Mon dossier et dans les notifications.
+
+• Le passage en arabe n'affiche pas brièvement la version française.
+
+• Une exposition sans image conserve un cadre coloré sans supprimer les images des autres cartes.
+
+• La déconnexion ramène vers la page d'accueil.
+
+\section{Conclusion}
+Le cahier des charges définit un périmètre cohérent avec le temps de stage : le cycle de traitement du dossier est prioritaire, tandis que les fonctions de contenu et de valorisation complètent le service. La conception présentée dans le chapitre suivant traduit ces exigences en composants, séquences et données.
+
+\textbf{CHAPITRE 3}
+
+\textbf{Conception du système}
+
+\textit{Architecture, modèles, interactions et données}

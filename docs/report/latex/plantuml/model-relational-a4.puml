@@ -1,0 +1,199 @@
+@startuml
+title Modèle relationnel de la base Taâwoun
+
+left to right direction
+scale max 2200 width
+skinparam dpi 180
+skinparam pageMargin 12
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+
+  entity roles {
+    * id : INT <<PK>>
+    --
+    name : NVARCHAR(80) <<UQ>>
+    created_at : DATETIME2
+  }
+  entity users {
+    * id : INT <<PK>>
+    --
+    role_id : INT <<FK>>
+    full_name : NVARCHAR(160)
+    email : NVARCHAR(180) <<UQ>>
+    phone : NVARCHAR(40)
+    password_hash : NVARCHAR(255)
+    status : NVARCHAR(30)
+    created_at : DATETIME2
+    updated_at : DATETIME2
+  }
+  entity auth_tokens {
+    * id : INT <<PK>>
+    --
+    user_id : INT <<FK>>
+    token_hash : NVARCHAR(255) <<UQ>>
+    name : NVARCHAR(120)
+    expires_at : DATETIME2
+    created_at : DATETIME2
+    revoked_at : DATETIME2
+  }
+
+  entity cooperatives {
+    * id : INT <<PK>>
+    --
+    category_id : INT <<FK, nullable>>
+    province_id : INT <<FK, nullable>>
+    name : NVARCHAR(220)
+    legal_status : NVARCHAR(80)
+    address : NVARCHAR(500)
+    founded_at : DATE
+    members_count : INT
+    women_rate : DECIMAL(5,2)
+    description : NVARCHAR(MAX)
+    created_at : DATETIME2
+    updated_at : DATETIME2
+  }
+  entity cooperative_requests {
+    * id : INT <<PK>>
+    --
+    user_id : INT <<FK, nullable>>
+    cooperative_id : INT <<FK, nullable>>
+    request_type : NVARCHAR(80)
+    status : NVARCHAR(40)
+    payload : NVARCHAR(MAX)
+    submitted_at : DATETIME2
+    reviewed_at : DATETIME2
+    created_at : DATETIME2
+    updated_at : DATETIME2
+  }
+  entity request_documents {
+    * id : INT <<PK>>
+    --
+    request_id : INT <<FK>>
+    document_type : NVARCHAR(120)
+    file_path : NVARCHAR(500)
+    status : NVARCHAR(40)
+    uploaded_at : DATETIME2
+  }
+  entity request_activity_logs {
+    * id : INT <<PK>>
+    --
+    request_id : INT <<FK>>
+    user_id : INT <<FK, nullable>>
+    action : NVARCHAR(80)
+    field : NVARCHAR(120)
+    old_value : NVARCHAR(500)
+    new_value : NVARCHAR(500)
+    note : NVARCHAR(1000)
+    created_at : DATETIME2
+  }
+  entity notification_reads {
+    * id : INT <<PK>>
+    --
+    activity_log_id : INT <<FK>>
+    user_id : INT <<FK>>
+    read_at : DATETIME2
+  }
+
+  entity regions {
+    * id : INT <<PK>>
+    --
+    name : NVARCHAR(120) <<UQ>>
+  }
+  entity provinces {
+    * id : INT <<PK>>
+    --
+    region_id : INT <<FK>>
+    name : NVARCHAR(120)
+  }
+  entity categories {
+    * id : INT <<PK>>
+    --
+    name : NVARCHAR(140) <<UQ>>
+    description : NVARCHAR(500)
+  }
+
+  entity exhibitions {
+    * id : INT <<PK>>
+    --
+    slug : NVARCHAR(180) <<UQ>>
+    title : NVARCHAR(220)
+    title_ar : NVARCHAR(220)
+    location : NVARCHAR(160)
+    location_ar : NVARCHAR(160)
+    region : NVARCHAR(160)
+    region_ar : NVARCHAR(160)
+    period : NVARCHAR(120)
+    period_ar : NVARCHAR(120)
+    category : NVARCHAR(140)
+    category_ar : NVARCHAR(140)
+    summary : NVARCHAR(700)
+    summary_ar : NVARCHAR(700)
+    audience : NVARCHAR(700)
+    audience_ar : NVARCHAR(700)
+    status : NVARCHAR(40)
+    stand_applications_close_at : DATE
+    image_url : NVARCHAR(500)
+    is_featured : BIT
+    created_at : DATETIME2
+    updated_at : DATETIME2
+  }
+  entity exhibition_applications {
+    * id : INT <<PK>>
+    --
+    exhibition_id : INT <<FK>>
+    cooperative_name : NVARCHAR(220)
+    contact_name : NVARCHAR(160)
+    phone : NVARCHAR(40)
+    email : NVARCHAR(180)
+    products : NVARCHAR(700)
+    message : NVARCHAR(1000)
+    reference : NVARCHAR(40) <<UQ>>
+    status : NVARCHAR(40)
+    created_at : DATETIME2
+  }
+
+  entity official_documents {
+    * id : INT <<PK>>
+    --
+    title : NVARCHAR(220)
+    description : NVARCHAR(700)
+    file_path : NVARCHAR(500)
+    meta : NVARCHAR(100)
+    category : NVARCHAR(120)
+    sort_order : INT
+    created_at : DATETIME2
+  }
+  entity contact_messages {
+    * id : INT <<PK>>
+    --
+    full_name : NVARCHAR(160)
+    email : NVARCHAR(180)
+    phone : NVARCHAR(40)
+    subject : NVARCHAR(180)
+    message : NVARCHAR(MAX)
+    status : NVARCHAR(40)
+    created_at : DATETIME2
+  }
+
+roles ||--o{ users
+users ||--o{ auth_tokens
+regions ||--o{ provinces
+provinces |o--o{ cooperatives
+categories |o--o{ cooperatives
+users |o--o{ cooperative_requests
+cooperatives |o--o{ cooperative_requests
+cooperative_requests ||--o{ request_documents
+cooperative_requests ||--o{ request_activity_logs
+users |o--o{ request_activity_logs
+request_activity_logs ||--o{ notification_reads
+users ||--o{ notification_reads
+exhibitions ||--o{ exhibition_applications
+
+official_documents -[hidden]right-> contact_messages
+contact_messages -[hidden]right-> exhibitions
+categories -[hidden]right-> regions
+roles -[hidden]right-> users
+@enduml

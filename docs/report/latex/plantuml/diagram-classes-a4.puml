@@ -1,0 +1,180 @@
+@startuml
+title Diagramme de classes du domaine Taâwoun
+
+left to right direction
+scale max 1900 width
+skinparam dpi 180
+skinparam pageMargin 12
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 28
+skinparam ranksep 35
+
+package "Utilisateurs et sécurité" {
+  class Role {
+    id : int
+    name : string
+    createdAt : datetime
+  }
+  class User {
+    id : int
+    roleId : int
+    fullName : string
+    email : string
+    phone : string
+    passwordHash : string
+    status : string
+    createdAt : datetime
+    updatedAt : datetime
+  }
+  class AuthToken {
+    id : int
+    userId : int
+    tokenHash : string
+    name : string
+    expiresAt : datetime
+    createdAt : datetime
+    revokedAt : datetime
+  }
+}
+
+package "Dossiers coopératifs" {
+  class Cooperative {
+    id : int
+    categoryId : int
+    provinceId : int
+    name : string
+    legalStatus : string
+    address : string
+    foundedAt : date
+    membersCount : int
+    womenRate : decimal
+    description : string
+    createdAt : datetime
+    updatedAt : datetime
+  }
+  class CooperativeRequest {
+    id : int
+    userId : int
+    cooperativeId : int
+    requestType : string
+    status : string
+    payload : json
+    submittedAt : datetime
+    reviewedAt : datetime
+    createdAt : datetime
+    updatedAt : datetime
+  }
+  class RequestDocument {
+    id : int
+    requestId : int
+    documentType : string
+    filePath : string
+    status : string
+    uploadedAt : datetime
+  }
+  class RequestActivityLog {
+    id : int
+    requestId : int
+    userId : int
+    action : string
+    field : string
+    oldValue : string
+    newValue : string
+    note : string
+    createdAt : datetime
+  }
+  class NotificationRead {
+    id : int
+    activityLogId : int
+    userId : int
+    readAt : datetime
+  }
+}
+
+package "Référentiels" {
+  class Region {
+    id : int
+    name : string
+  }
+  class Province {
+    id : int
+    regionId : int
+    name : string
+  }
+  class Category {
+    id : int
+    name : string
+    description : string
+  }
+}
+
+package "Contenus publics" {
+  class Exhibition {
+    id : int
+    slug : string
+    title : string
+    titleAr : string
+    location : string
+    region : string
+    period : string
+    category : string
+    summary : string
+    audience : string
+    status : string
+    imageUrl : string
+    createdAt : datetime
+    updatedAt : datetime
+  }
+  class ExhibitionApplication {
+    id : int
+    exhibitionId : int
+    cooperativeName : string
+    contactName : string
+    phone : string
+    email : string
+    products : string
+    message : string
+    reference : string
+    status : string
+    createdAt : datetime
+  }
+  class OfficialDocument {
+    id : int
+    title : string
+    description : string
+    filePath : string
+    meta : string
+    category : string
+    sortOrder : int
+    createdAt : datetime
+  }
+}
+
+Role "1" -- "0..*" User : attribue
+User "1" *-- "0..*" AuthToken
+User "0..1" -- "0..*" CooperativeRequest : dépose
+Cooperative "0..1" -- "0..*" CooperativeRequest : concerne
+CooperativeRequest "1" *-- "0..*" RequestDocument
+CooperativeRequest "1" *-- "0..*" RequestActivityLog
+User "0..1" -- "0..*" RequestActivityLog : effectue
+RequestActivityLog "1" -- "0..*" NotificationRead
+User "1" -- "0..*" NotificationRead
+Region "1" -- "0..*" Province
+Province "0..1" -- "0..*" Cooperative
+Category "0..1" -- "0..*" Cooperative
+Exhibition "1" *-- "0..*" ExhibitionApplication
+
+Role -[hidden]right-> CooperativeRequest
+Region -[hidden]right-> Exhibition
+
+note bottom of CooperativeRequest
+  La référence publique COOP est enregistrée
+  dans le champ JSON payload.
+end note
+
+note bottom of OfficialDocument
+  Entité indépendante : aucune clé étrangère.
+end note
+@enduml

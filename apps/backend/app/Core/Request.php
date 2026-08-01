@@ -51,4 +51,15 @@ final class Request
     {
         return isset($this->files[$key]) && is_array($this->files[$key]) ? $this->files[$key] : null;
     }
+
+    public function bearerToken(): ?string
+    {
+        $header = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+
+        if (preg_match('/Bearer\s+(.+)/i', $header, $matches) !== 1) {
+            return null;
+        }
+
+        return trim($matches[1]);
+    }
 }

@@ -5,15 +5,20 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Repositories\RequestDocumentRepository;
+use App\Repositories\RequestActivityLogRepository;
 use Throwable;
 
 final class RequestDocumentService
 {
     private const ALLOWED_STATUSES = ['missing', 'received', 'valid', 'needs_correction'];
     private const ALLOWED_EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png'];
+    private const ALLOWED_MIME_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
     private const MAX_FILE_SIZE = 5_242_880; // 5 MB
 
-    public function __construct(private readonly RequestDocumentRepository $documents = new RequestDocumentRepository()) {}
+    public function __construct(
+        private readonly RequestDocumentRepository $documents = new RequestDocumentRepository(),
+        private readonly RequestActivityLogRepository $activity = new RequestActivityLogRepository(),
+    ) {}
 
     public function checklist(int $requestId): array
     {
@@ -33,10 +38,12 @@ final class RequestDocumentService
         return $this->documents->findStoredFile($requestId, $documentType);
     }
 
-    public function updateStatus(int $requestId, array $payload): array
+    /** @param array<string, mixed> $actor */
+    public function updateStatus(int $requestId, array $payload, array $actor): array
     {
         $documentType = (string) ($payload['documentType'] ?? '');
         $status = (string) ($payload['status'] ?? '');
+        $note = trim((string) ($payload['note'] ?? ''));
 
         if (!$this->isValidDocumentType($documentType)) {
             return ['ok' => false, 'errors' => ['documentType' => ['Document invalide.']]];
@@ -47,14 +54,25 @@ final class RequestDocumentService
         }
 
         try {
+            $before = $this->findDocumentInChecklist($requestId, $documentType);
             $this->documents->updateStatus($requestId, $documentType, $status);
+            $this->activity->create([
+                'requestId' => $requestId,
+                'userId' => (int) $actor['id'],
+                'action' => 'document_status_changed',
+                'field' => $documentType,
+                'oldValue' => $before['status'] ?? 'missing',
+                'newValue' => $status,
+                'note' => $note,
+            ]);
             return ['ok' => true, 'data' => $this->withProgress($this->documents->allForRequest($requestId))];
         } catch (Throwable $exception) {
             return ['ok' => false, 'errors' => ['database' => [$exception->getMessage()]]];
         }
     }
 
-    public function upload(int $requestId, string $documentType, ?array $file): array
+    /** @param array<string, mixed> $actor */
+    public function upload(int $requestId, string $documentType, ?array $file, array $actor): array
     {
         if (!$this->isValidDocumentType($documentType)) {
             return ['ok' => false, 'errors' => ['documentType' => ['Document invalide.']]];
@@ -68,10 +86,30 @@ final class RequestDocumentService
         try {
             $relativePath = $this->storeFile($requestId, $documentType, $file);
             $this->documents->saveUploadedFile($requestId, $documentType, $relativePath);
+            $this->activity->create([
+                'requestId' => $requestId,
+                'userId' => (int) $actor['id'],
+                'action' => 'document_uploaded',
+                'field' => $documentType,
+                'oldValue' => null,
+                'newValue' => 'received',
+                'note' => 'Document televerse par la cooperative.',
+            ]);
             return ['ok' => true, 'data' => $this->withProgress($this->documents->allForRequest($requestId))];
         } catch (Throwable $exception) {
             return ['ok' => false, 'errors' => ['file' => [$exception->getMessage()]]];
         }
+    }
+
+    private function findDocumentInChecklist(int $requestId, string $documentType): ?array
+    {
+        foreach ($this->documents->allForRequest($requestId) as $document) {
+            if ($document['code'] === $documentType) {
+                return $document;
+            }
+        }
+
+        return null;
     }
 
     private function isValidDocumentType(string $documentType): bool
@@ -96,6 +134,11 @@ final class RequestDocumentService
         $extension = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
         if (!in_array($extension, self::ALLOWED_EXTENSIONS, true)) {
             return ['Formats acceptés : PDF, JPG, JPEG, PNG.'];
+        }
+
+        $mimeType = is_file((string) $file['tmp_name']) ? mime_content_type((string) $file['tmp_name']) : false;
+        if ($mimeType === false || !in_array($mimeType, self::ALLOWED_MIME_TYPES, true)) {
+            return ['Le contenu du fichier doit être un PDF ou une image valide.'];
         }
 
         return [];

@@ -1,0 +1,144 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\setlength{\parindent}{0pt}
+\null
+
+\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (NW) at (current page.north west);
+
+  % Cadre du modèle EMSI : même construction, couleur verte.
+  \draw[TaawounGreen,line width=10pt,line cap=rect,line join=miter]
+    ([xshift=1.05cm]NW)
+    -- ([xshift=1.05cm,yshift=-4.05cm]NW)
+    -- ([xshift=19.85cm,yshift=-4.05cm]NW)
+    -- ([xshift=19.85cm,yshift=-19.35cm]NW)
+    -- ([xshift=1.05cm,yshift=-19.35cm]NW);
+
+  \draw[TaawounGreen,line width=10pt,line cap=rect,line join=miter]
+    ([xshift=1.05cm,yshift=-20.15cm]NW)
+    -- ([xshift=1.05cm,yshift=-29.70cm]NW);
+
+  \draw[TaawounGreen,line width=10pt,line cap=rect,line join=miter]
+    ([xshift=1.05cm,yshift=-20.15cm]NW)
+    -- ([xshift=19.85cm,yshift=-20.15cm]NW);
+
+  % Logos de l'organisme d'accueil et de l'école.
+  \node[anchor=center] at ([xshift=4.0cm,yshift=-1.85cm]NW) {
+    \includegraphics[height=2.15cm,keepaspectratio]{images/logo-ormvao.png}
+  };
+  \node[anchor=center] at ([xshift=15.45cm,yshift=-1.80cm]NW) {
+    \includegraphics[height=1.35cm,keepaspectratio]{images/logo-emsi.png}
+  };
+
+  % Filière.
+  \node[
+    anchor=north west,
+    fill=TaawounGreen,
+    text=white,
+    minimum width=1.85cm,
+    minimum height=1.25cm,
+    inner sep=0pt,
+    font=\bfseries\Large
+  ] at ([xshift=1.05cm,yshift=-4.55cm]NW) {IIR};
+
+  \node[
+    anchor=north,
+    align=center,
+    text=TaawounGreen,
+    font=\bfseries\fontsize{17}{20}\selectfont
+  ] at ([xshift=12.55cm,yshift=-4.75cm]NW) {
+    INGÉNIERIE INFORMATIQUE\\
+    ET RÉSEAUX
+  };
+
+  % Année universitaire.
+  \node[
+    anchor=north east,
+    align=right,
+    text=TaawounGreen,
+    font=\bfseries\small
+  ] at ([xshift=18.75cm,yshift=-6.55cm]NW) {ANNÉE UNIVERSITAIRE};
+  \draw[TaawounGreen,line width=1.5pt]
+    ([xshift=14.10cm,yshift=-7.05cm]NW)
+    -- ([xshift=18.75cm,yshift=-7.05cm]NW);
+  \node[
+    anchor=north east,
+    font=\bfseries\large
+  ] at ([xshift=18.75cm,yshift=-7.18cm]NW) {2025--2026};
+
+  % Titre principal.
+  \node[
+    anchor=north,
+    align=center,
+    text=black,
+    font=\bfseries\fontsize{25}{29}\selectfont
+  ] at ([xshift=10.5cm,yshift=-8.65cm]NW) {
+    PROJET DE FIN D'ÉTUDES
+  };
+
+  % Thème.
+  \node[
+    anchor=north west,
+    text=TaawounGreen,
+    font=\bfseries\Large
+  ] at ([xshift=2.05cm,yshift=-11.25cm]NW) {THÈME};
+  \draw[TaawounGreen,line width=1.7pt]
+    ([xshift=2.05cm,yshift=-12.05cm]NW)
+    -- ([xshift=18.85cm,yshift=-12.05cm]NW);
+
+  \node[
+    anchor=north,
+    align=center,
+    text width=15.4cm,
+    font=\bfseries\fontsize{17}{21}\selectfont
+  ] at ([xshift=10.5cm,yshift=-12.55cm]NW) {
+    Conception et réalisation de Taâwoun\\[3pt]
+    \fontsize{14}{18}\selectfont
+    Plateforme web bilingue d'accompagnement et de suivi des coopératives
+  };
+
+  % Informations de l'étudiant et des encadrants.
+  \node[
+    anchor=north west,
+    text=TaawounGreen,
+    font=\bfseries\large
+  ] at ([xshift=2.75cm,yshift=-21.25cm]NW) {RÉALISÉ PAR};
+  \draw[TaawounGreen,line width=1.4pt]
+    ([xshift=2.75cm,yshift=-22.02cm]NW)
+    -- ([xshift=6.25cm,yshift=-22.02cm]NW);
+  \node[
+    anchor=north west,
+    font=\bfseries\large
+  ] at ([xshift=7.35cm,yshift=-21.35cm]NW) {Anas Belemsaggam};
+
+  \node[
+    anchor=north west,
+    text=TaawounGreen,
+    font=\bfseries\large
+  ] at ([xshift=2.75cm,yshift=-23.20cm]NW) {ENCADRÉ PAR};
+  \draw[TaawounGreen,line width=1.4pt]
+    ([xshift=2.75cm,yshift=-23.98cm]NW)
+    -- ([xshift=6.25cm,yshift=-23.98cm]NW);
+  \node[
+    anchor=north west,
+    align=left,
+    font=\normalsize
+  ] at ([xshift=7.35cm,yshift=-23.15cm]NW) {
+    \textbf{Encadrant professionnel :} M. El Achaoui Youssef (ORMVAO)\\[6pt]
+    \textbf{Encadrant pédagogique :} M. YASSINE SAFSOUF (EMSI)
+  };
+
+  \node[
+    anchor=north west,
+    text=TaawounGreen,
+    font=\bfseries\large
+  ] at ([xshift=2.75cm,yshift=-26.25cm]NW) {SOUTENU LE};
+  \draw[TaawounGreen,line width=1.4pt]
+    ([xshift=2.75cm,yshift=-27.03cm]NW)
+    -- ([xshift=6.25cm,yshift=-27.03cm]NW);
+  \node[
+    anchor=north west,
+    font=\large
+  ] at ([xshift=7.35cm,yshift=-26.35cm]NW) {\textit{11 septembre 2026}};
+\end{tikzpicture}
+\end{titlepage}

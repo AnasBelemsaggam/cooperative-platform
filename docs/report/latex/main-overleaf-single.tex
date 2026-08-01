@@ -1,0 +1,1392 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Ce préambule fonctionne avec pdfLaTeX, XeLaTeX et LuaLaTeX.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[french,english]{babel}
+  \usepackage{newtxtext}
+  \usepackage{newtxmath}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{TeX Gyre Termes}}
+  \IfFontExistsTF{Arial}
+    {\setsansfont{Arial}}
+    {\setsansfont{TeX Gyre Heros}}
+  \usepackage{polyglossia}
+  \setmainlanguage{french}
+  \setotherlanguage{english}
+\fi
+
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.4cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{minitoc}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{TaawounGreen}{HTML}{17483F}
+\definecolor{TaawounGreenTwo}{HTML}{2F7161}
+\definecolor{TaawounOrange}{HTML}{E77A47}
+\definecolor{TaawounLight}{HTML}{EAF3EF}
+\definecolor{EMSIblue}{HTML}{41A9D8}
+
+\setstretch{1.18}
+\setlength{\parindent}{0.65cm}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=1.1cm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.1cm,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.18}
+% Empêche les tableaux et leurs bordures de dépasser la largeur imprimable.
+\setlength{\tabcolsep}{4pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{TaawounGreen}\centering}
+  {\color{TaawounOrange}\large CHAPITRE \thechapter}
+  {0.5em}
+  {\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{TaawounGreen}}
+  {\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{TaawounGreenTwo}}
+  {\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small EMSI - Rapport de stage}
+\fancyhead[R]{\small Taâwoun}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{MyStyle}{
+  \fancyhf{}
+  \fancyhead[L]{\small EMSI - Rapport de stage}
+  \fancyhead[R]{\small Taâwoun}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=TaawounGreen},
+  justification=centering
+}
+\hypersetup{
+  pdftitle={Conception et réalisation de Taâwoun},
+  pdfauthor={Anas Belemsaggam},
+  pdfsubject={Rapport de stage EMSI - ORMVAO Ouarzazate}
+}
+
+\begin{document}
+\dominitoc
+\begin{titlepage}
+\thispagestyle{empty}
+\setlength{\parindent}{0pt}
+\null
+
+\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (NW) at (current page.north west);
+
+  % Cadre du modèle EMSI : même construction, couleur verte.
+  \draw[TaawounGreen,line width=10pt,line cap=rect,line join=miter]
+    ([xshift=1.05cm]NW)
+    -- ([xshift=1.05cm,yshift=-4.05cm]NW)
+    -- ([xshift=19.85cm,yshift=-4.05cm]NW)
+    -- ([xshift=19.85cm,yshift=-19.35cm]NW)
+    -- ([xshift=1.05cm,yshift=-19.35cm]NW);
+
+  \draw[TaawounGreen,line width=10pt,line cap=rect,line join=miter]
+    ([xshift=1.05cm,yshift=-20.15cm]NW)
+    -- ([xshift=1.05cm,yshift=-29.70cm]NW);
+
+  \draw[TaawounGreen,line width=10pt,line cap=rect,line join=miter]
+    ([xshift=1.05cm,yshift=-20.15cm]NW)
+    -- ([xshift=19.85cm,yshift=-20.15cm]NW);
+
+  % Logos de l'organisme d'accueil et de l'école.
+  \node[anchor=center] at ([xshift=4.0cm,yshift=-1.85cm]NW) {
+    \includegraphics[height=2.15cm,keepaspectratio]{images/logo-ormvao.png}
+  };
+  \node[anchor=center] at ([xshift=15.45cm,yshift=-1.80cm]NW) {
+    \includegraphics[height=1.35cm,keepaspectratio]{images/logo-emsi.png}
+  };
+
+  % Filière.
+  \node[
+    anchor=north west,
+    fill=TaawounGreen,
+    text=white,
+    minimum width=1.85cm,
+    minimum height=1.25cm,
+    inner sep=0pt,
+    font=\bfseries\Large
+  ] at ([xshift=1.05cm,yshift=-4.55cm]NW) {IIR};
+
+  \node[
+    anchor=north,
+    align=center,
+    text=TaawounGreen,
+    font=\bfseries\fontsize{17}{20}\selectfont
+  ] at ([xshift=12.55cm,yshift=-4.75cm]NW) {
+    INGÉNIERIE INFORMATIQUE\\
+    ET RÉSEAUX
+  };
+
+  % Année universitaire.
+  \node[
+    anchor=north east,
+    align=right,
+    text=TaawounGreen,
+    font=\bfseries\small
+  ] at ([xshift=18.75cm,yshift=-6.55cm]NW) {ANNÉE UNIVERSITAIRE};
+  \draw[TaawounGreen,line width=1.5pt]
+    ([xshift=14.10cm,yshift=-7.05cm]NW)
+    -- ([xshift=18.75cm,yshift=-7.05cm]NW);
+  \node[
+    anchor=north east,
+    font=\bfseries\large
+  ] at ([xshift=18.75cm,yshift=-7.18cm]NW) {2025--2026};
+
+  % Titre principal.
+  \node[
+    anchor=north,
+    align=center,
+    text=black,
+    font=\bfseries\fontsize{25}{29}\selectfont
+  ] at ([xshift=10.5cm,yshift=-8.65cm]NW) {
+    PROJET DE FIN D'ÉTUDES
+  };
+
+  % Thème.
+  \node[
+    anchor=north west,
+    text=TaawounGreen,
+    font=\bfseries\Large
+  ] at ([xshift=2.05cm,yshift=-11.25cm]NW) {THÈME};
+  \draw[TaawounGreen,line width=1.7pt]
+    ([xshift=2.05cm,yshift=-12.05cm]NW)
+    -- ([xshift=18.85cm,yshift=-12.05cm]NW);
+
+  \node[
+    anchor=north,
+    align=center,
+    text width=15.4cm,
+    font=\bfseries\fontsize{17}{21}\selectfont
+  ] at ([xshift=10.5cm,yshift=-12.55cm]NW) {
+    Conception et réalisation de Taâwoun\\[3pt]
+    \fontsize{14}{18}\selectfont
+    Plateforme web bilingue d'accompagnement et de suivi des coopératives
+  };
+
+  % Informations de l'étudiant et des encadrants.
+  \node[
+    anchor=north west,
+    text=TaawounGreen,
+    font=\bfseries\large
+  ] at ([xshift=2.75cm,yshift=-21.25cm]NW) {RÉALISÉ PAR};
+  \draw[TaawounGreen,line width=1.4pt]
+    ([xshift=2.75cm,yshift=-22.02cm]NW)
+    -- ([xshift=6.25cm,yshift=-22.02cm]NW);
+  \node[
+    anchor=north west,
+    font=\bfseries\large
+  ] at ([xshift=7.35cm,yshift=-21.35cm]NW) {Anas Belemsaggam};
+
+  \node[
+    anchor=north west,
+    text=TaawounGreen,
+    font=\bfseries\large
+  ] at ([xshift=2.75cm,yshift=-23.20cm]NW) {ENCADRÉ PAR};
+  \draw[TaawounGreen,line width=1.4pt]
+    ([xshift=2.75cm,yshift=-23.98cm]NW)
+    -- ([xshift=6.25cm,yshift=-23.98cm]NW);
+  \node[
+    anchor=north west,
+    align=left,
+    font=\normalsize
+  ] at ([xshift=7.35cm,yshift=-23.15cm]NW) {
+    \textbf{Encadrant professionnel :} M. El Achaoui Youssef (ORMVAO)\\[6pt]
+    \textbf{Encadrant pédagogique :} M. YASSINE SAFSOUF (EMSI)
+  };
+
+  \node[
+    anchor=north west,
+    text=TaawounGreen,
+    font=\bfseries\large
+  ] at ([xshift=2.75cm,yshift=-26.25cm]NW) {SOUTENU LE};
+  \draw[TaawounGreen,line width=1.4pt]
+    ([xshift=2.75cm,yshift=-27.03cm]NW)
+    -- ([xshift=6.25cm,yshift=-27.03cm]NW);
+  \node[
+    anchor=north west,
+    font=\large
+  ] at ([xshift=7.35cm,yshift=-26.35cm]NW) {\textit{11 septembre 2026}};
+\end{tikzpicture}
+\end{titlepage}
+
+
+\pagenumbering{roman}
+\chapter*{Avant-propos}
+\markboth{Avant-propos}{}
+\addcontentsline{toc}{chapter}{Avant-propos}
+\thispagestyle{MyStyle}
+
+\textbf{Nom et prénom de l'élève ingénieur stagiaire :} Anas Belemsaggam
+
+\textbf{Spécialité :} Ingénierie Informatique et Réseaux
+
+\textbf{Intitulé du travail :}
+\begin{center}
+\textbf{Conception et réalisation de Taâwoun, plateforme web bilingue
+d'accompagnement et de suivi des coopératives}
+\end{center}
+
+\textbf{Organisme d'accueil :}
+\begin{center}
+Office Régional de Mise en Valeur Agricole de Ouarzazate (ORMVAO)
+\end{center}
+
+\textbf{Encadrement professionnel :}
+\begin{center}
+M. El Achaoui Youssef
+\end{center}
+
+\textbf{Établissement d'origine :}
+\begin{center}
+École Marocaine des Sciences de l'Ingénieur - Marrakech
+\end{center}
+
+\textbf{Encadrement pédagogique :}
+\begin{center}
+M. YASSINE SAFSOUF
+\end{center}
+
+\textbf{Période du stage :}
+\begin{center}
+Du 1\textsuperscript{er} juillet 2026 au 1\textsuperscript{er} août 2026
+\end{center}
+
+\chapter*{Dédicace}
+\markboth{Dédicace}{}
+\addcontentsline{toc}{chapter}{Dédicace}
+\thispagestyle{MyStyle}
+À mes parents, pour leur soutien indéfectible, leurs sacrifices et la confiance qu'ils m'ont toujours accordée. À ma famille et à mes proches, pour leurs encouragements constants durant mon parcours académique. À mes enseignants et à toutes les personnes qui ont contribué à ma formation, je dédie ce travail avec gratitude et respect.
+
+Je dédie également ce projet aux coopératives de la région de Ouarzazate et de Drâa-Tafilalet, dont l'engagement, la solidarité et la capacité à valoriser les ressources locales constituent une source d'inspiration. Puisse cette contribution numérique, même modeste, participer à rendre leurs démarches plus accessibles et mieux organisées.
+
+\chapter*{Remerciements}
+\markboth{Remerciements}{}
+\addcontentsline{toc}{chapter}{Remerciements}
+\thispagestyle{MyStyle}
+Au terme de ce stage et de la réalisation du projet Taâwoun, je tiens à exprimer ma profonde reconnaissance à toutes les personnes qui ont contribué, directement ou indirectement, à l'aboutissement de ce travail.
+
+J'adresse mes sincères remerciements à M. YASSINE SAFSOUF, pour son suivi, ses orientations méthodologiques et la qualité de ses conseils. Je remercie également M. El Achaoui Youssef ainsi que l'ensemble de l'équipe de l'ORMVAO de Ouarzazate pour leur disponibilité, leur accueil et les informations partagées sur l'accompagnement des coopératives.
+
+Ma gratitude va aussi aux professionnels et acteurs du territoire de Ouarzazate qui œuvrent en faveur des organisations professionnelles agricoles. Leur expérience a permis de mieux comprendre les difficultés liées à la constitution des dossiers, au suivi administratif, à la correction des pièces et à la valorisation des produits locaux.
+
+Enfin, je remercie ma famille, mes collègues et mes amis pour leur patience, leurs encouragements et leur soutien tout au long de cette expérience.
+
+\chapter*{Abstract}
+\markboth{Abstract}{}
+\addcontentsline{toc}{chapter}{Abstract}
+\thispagestyle{MyStyle}
+Digital transformation of support services is an important lever for improving interactions between cooperatives and the institutions that assist them. In Ouarzazate and the Drâa-Tafilalet region, cooperative project holders often need to gather several pieces of information and documents, understand successive administrative steps, monitor application progress and correct incomplete items. The lack of a single digital workspace can slow down these operations and reduce visibility over the actions that still need to be completed.
+
+Taâwoun is a bilingual French-Arabic web platform that centralizes the main support functions. A cooperative can create an account, submit an application, receive a readable reference, upload required documents, track the application status, consult administrative feedback and receive notifications. Administrators use a dashboard to review applications, validate documents, request corrections, manage administrator accounts, publish useful documents and exhibitions, and export cooperative information to Excel.
+
+The solution combines a Next.js frontend, a PHP API organized around an MVC architecture with service and repository layers, and a Microsoft SQL Server database. It also supports optional exhibition images, event-specific Arabic content, responsive interfaces, file validation and production-mode preparation. The obtained results demonstrate that the main cooperative application lifecycle can be handled through a coherent and practical platform adapted to the regional context.
+
+Keywords: cooperative, support, administrative procedure, Next.js, PHP MVC, API, SQL Server, bilingual platform, notification, document management.
+
+\chapter*{Résumé}
+\markboth{Résumé}{}
+\addcontentsline{toc}{chapter}{Résumé}
+\thispagestyle{MyStyle}
+La transformation numérique des services d'accompagnement représente un levier important pour améliorer la relation entre les coopératives et les structures qui les appuient. Dans la région de Ouarzazate et de Drâa-Tafilalet, les porteurs de projets coopératifs doivent souvent réunir plusieurs informations et documents, comprendre des étapes administratives successives, suivre l'état de leur dossier et corriger les éléments incomplets. L'absence d'un espace numérique unique peut ralentir ces opérations et réduire la visibilité sur les actions à réaliser.
+
+Le projet Taâwoun propose une plateforme web bilingue, en français et en arabe, qui centralise les principales fonctionnalités d'accompagnement. Une coopérative peut créer un compte, déposer une demande, obtenir une référence lisible, téléverser les documents requis, suivre le statut du dossier, consulter les observations administratives et recevoir des notifications. L'administrateur dispose d'un tableau de bord pour examiner les demandes, valider les documents, demander des corrections, gérer les comptes administrateurs, publier des documents utiles et des expositions, puis exporter les informations vers Excel.
+
+La solution repose sur un frontend Next.js, une API PHP structurée selon une architecture MVC enrichie par des couches de services et de repositories, et une base de données Microsoft SQL Server. Le système prend également en charge les images facultatives des expositions, les contenus arabes propres à chaque événement, l'affichage responsive, la validation des fichiers et une préparation à l'exécution en mode production. Les résultats obtenus montrent qu'il est possible de couvrir le cycle principal de traitement d'un dossier coopératif dans une interface cohérente, pratique et adaptée au contexte régional.
+
+Mots-clés : coopérative, accompagnement, procédure administrative, Next.js, PHP MVC, API, SQL Server, bilingue, notification, gestion documentaire.
+
+\chapter*{Glossaire et liste des abréviations}
+\markboth{Glossaire et liste des abréviations}{}
+\addcontentsline{toc}{chapter}{Glossaire et liste des abréviations}
+\thispagestyle{MyStyle}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.29cm}|>{\raggedright\arraybackslash}p{11.51cm}|}\hline
+\textbf{Abréviation} & \textbf{Signification} \\ \hline
+API & Application Programming Interface \\ \hline
+CRUD & Create, Read, Update, Delete \\ \hline
+JSON & JavaScript Object Notation \\ \hline
+MVC & Modèle - Vue - Contrôleur \\ \hline
+ODCO & Office du Développement de la Coopération \\ \hline
+OPA & Organisation Professionnelle Agricole \\ \hline
+ORMVAO & Office Régional de Mise en Valeur Agricole de Ouarzazate \\ \hline
+PFE & Projet de Fin d'Études \\ \hline
+RTL & Right To Left - sens d'écriture de droite à gauche \\ \hline
+SGBD & Système de Gestion de Base de Données \\ \hline
+SQL & Structured Query Language \\ \hline
+SSMS & SQL Server Management Studio \\ \hline
+UI & User Interface \\ \hline
+UX & User Experience \\ \hline
+\end{longtable}
+
+
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{Liste des figures}
+\listoffigures
+\clearpage
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\chapter*{Introduction générale}
+\markboth{Introduction générale}{}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\thispagestyle{MyStyle}
+Les organisations coopératives constituent un mécanisme important de mutualisation des moyens, de création d'activités génératrices de revenus et de valorisation des ressources territoriales. Dans les espaces ruraux et oasiens, elles contribuent notamment à structurer les producteurs, à favoriser la participation économique des femmes et des jeunes et à renforcer la commercialisation de produits de terroir. Cette contribution suppose cependant que les porteurs de projets puissent comprendre les procédures, rassembler les pièces exigées et interagir efficacement avec les structures d'accompagnement.
+
+La généralisation des usages numériques crée de nouvelles attentes. Les utilisateurs souhaitent accéder à une information lisible, déposer leurs données sans multiplier les déplacements, connaître l'état de leur demande et recevoir des indications concrètes lorsqu'une correction est nécessaire. Du côté administratif, la dispersion des fichiers et l'absence d'un historique centralisé compliquent la priorisation des dossiers, le contrôle documentaire et la production de statistiques.
+
+Le stage ayant conduit à ce projet s'inscrit dans le contexte de l'accompagnement des coopératives à Ouarzazate et dans la région Drâa-Tafilalet. L'ORMVAO intervient dans la promotion de l'agriculture, l'encadrement des agriculteurs et de leurs organisations professionnelles, tandis que la notion d'OPA regroupe des organisations structurées autour d'intérêts agricoles communs. Le projet ne remplace pas les procédures officielles ni les institutions compétentes ; il propose un outil de centralisation, d'orientation et de suivi.
+
+La problématique retenue peut être formulée ainsi : comment concevoir une plateforme web bilingue, accessible et sécurisée, capable de simplifier la préparation et le suivi des dossiers coopératifs tout en offrant aux administrateurs des fonctions de contrôle, de communication et d'exploitation des données ?
+
+Pour répondre à cette question, la plateforme Taâwoun a été développée autour de trois espaces complémentaires : un portail public d'information et d'opportunités, un espace coopérative pour déposer et suivre un dossier, et un espace d'administration pour l'examiner. Le choix d'une architecture séparant le frontend, le backend et la base de données vise à faciliter l'évolution du système et la répartition claire des responsabilités techniques.
+
+\begin{tcolorbox}[colback=TaawounLight,colframe=TaawounGreen,boxrule=0.5pt,arc=2mm]
+Objectif principal
+Mettre à disposition un guichet numérique pratique qui guide la coopérative, structure les échanges documentaires et améliore la visibilité sur l'avancement d'une demande.
+\end{tcolorbox}
+Le présent rapport est organisé en cinq chapitres. Le premier situe le projet dans son contexte territorial et institutionnel. Le deuxième formalise les besoins et le cahier des charges. Le troisième présente la conception, l'architecture et les données. Le quatrième décrit la réalisation technique et les principales interfaces. Enfin, le cinquième expose la stratégie de test, les résultats, les difficultés rencontrées, les limites et les perspectives.
+
+\textbf{CHAPITRE 1}
+
+\textbf{Contexte général et organisme d'accueil}
+
+\textit{Comprendre le territoire, les acteurs d'appui et l'origine du besoin}
+
+\chapter{Contexte général et organisme d'accueil}
+\minitoc
+\thispagestyle{MyStyle}
+\clearpage
+\section{Introduction}
+Ce chapitre présente l'environnement dans lequel s'inscrit Taâwoun. Il rappelle le rôle économique et social du modèle coopératif, décrit les particularités du territoire de Ouarzazate et met en évidence les missions d'accompagnement assurées par les structures agricoles et coopératives. Cette analyse permet de relier les fonctionnalités numériques à des besoins réels de terrain.
+
+\section{Présentation du secteur coopératif au Maroc}
+Au Maroc, la coopérative est une forme d'organisation permettant à des personnes physiques ou morales de mettre en commun leurs efforts afin de satisfaire des besoins économiques et sociaux. Le fonctionnement coopératif repose sur des principes de participation, de gestion démocratique, d'autonomie, de formation et d'engagement envers la communauté. La loi n° 112-12 constitue une référence importante pour l'organisation du secteur.
+
+L'Office du Développement de la Coopération accompagne ce secteur à travers l'information, la formation et l'assistance juridique. Ses missions comprennent notamment la tenue du registre central, l'approbation des attestations de dénomination, l'accompagnement des coopératives et la vérification de la conformité de leur gestion. La présence de délégations régionales permet de rapprocher ces services des territoires.
+
+La création d'une coopérative ne se réduit pas à la saisie d'un formulaire. Elle implique la préparation de propositions de dénomination, la constitution du groupe fondateur, l'élaboration des statuts, les démarches bancaires, l'obtention de récépissés et l'immatriculation. La plateforme doit donc présenter une information progressive et éviter de donner l'impression qu'une procédure institutionnelle complète est remplacée par une simple demande en ligne.
+
+\section{Importance des coopératives dans le développement local}
+Les coopératives favorisent la création d'activités collectives, la mise en commun des équipements, l'amélioration de la qualité et l'accès à de nouveaux marchés. Elles peuvent contribuer à stabiliser les revenus, à préserver des savoir-faire et à renforcer la capacité de négociation des petits producteurs.
+
+Dans le contexte rural, elles jouent également un rôle social. Elles offrent un cadre de participation, de formation et de gouvernance partagée. Les coopératives féminines et les projets portés par des jeunes constituent des leviers particuliers d'autonomisation économique. Leur pérennité dépend toutefois de la qualité de la gestion, de la conformité documentaire et de la capacité à valoriser leurs produits.
+
+\section{Présentation de la région Ouarzazate / Drâa-Tafilalet}
+Ouarzazate se situe dans un territoire marqué par les oasis, les zones montagneuses, les distances entre communes et une forte diversité de productions. Les filières liées aux dattes, au safran, à la rose, à l'olivier, à l'apiculture, à l'élevage et à l'artisanat constituent des supports importants de valorisation locale.
+
+La dispersion géographique peut rendre les déplacements administratifs coûteux en temps. De plus, les différences de maîtrise du français, de l'arabe administratif et des outils numériquesimposent une conception attentive à la simplicité, au bilinguisme et au fonctionnement sur écran mobile.
+
+\section{Présentation de l'ORMVAO Ouarzazate}
+L'Office Régional de Mise en Valeur Agricole de Ouarzazate est un établissement public chargé de la promotion de l'agriculture dans sa zone d'action. Ses missions couvrent notamment les études et équipements hydro-agricoles, la gestion de l'eau à usage agricole, l'appui aux productions végétales et animales, l'encadrement des agriculteurs et de leurs organisations professionnelles, la formation et les actions de développement rural.
+
+Dans le cadre du rapport, l'ORMVAO représente le contexte institutionnel de proximité dans lequel se pose la question de l'accompagnement des organisations agricoles. Les données exactes relatives à l'organisme d'accueil, au service d'affectation et aux missions réalisées pendant le stage devront être personnalisées par l'étudiant.
+
+\begin{tcolorbox}[colback=TaawounLight,colframe=TaawounGreen,boxrule=0.5pt,arc=2mm]
+À personnaliser
+Ajouter l'organigramme réel de l'organisme d'accueil, la présentation du service, le nom du tuteur et les missions confiées pendant la période de stage.
+\end{tcolorbox}
+\section{Présentation du contexte OPA}
+Une Organisation Professionnelle Agricole regroupe des professionnels autour d'intérêts, de filières ou d'objectifs communs. Selon le contexte, cette notion peut recouvrir des coopératives, associations, groupements ou autres formes reconnues d'organisation. L'OPA facilite la représentation des membres, la mutualisation des moyens, l'accès à l'encadrement technique et la mise en œuvre de projets collectifs.
+
+Taâwoun cible prioritairement les coopératives, mais les principes retenus - dossier structuré, suivi, documents, notifications et valorisation - sont cohérents avec les besoins plus larges d'une organisation professionnelle agricole.
+
+\section{Missions liées à l'accompagnement des coopératives}
+• Informer les porteurs de projets sur les étapes de création et les exigences documentaires.
+
+• Orienter les coopératives vers les structures compétentes et les formulaires officiels.
+
+• Assurer un appui technique, juridique ou organisationnel selon les missions de l'institution.
+
+• Suivre les dossiers, signaler les pièces manquantes et expliquer les corrections attendues.
+
+• Renforcer les capacités en gestion, gouvernance, qualité et commercialisation.
+
+• Faciliter l'accès aux expositions, aux rencontres professionnelles et aux opportunités de promotion.
+
+\section{Problèmes observés dans les procédures administratives}
+L'analyse du besoin fait ressortir plusieurs difficultés récurrentes : les informations sont consultées dans des sources différentes ; les utilisateurs ne savent pas toujours quelles piècespréparer ; le statut du dossier n'est pas suffisamment visible ; une correction peut être mal comprise ; les documents sont transmis de manière dispersée ; et les administrateurs manquent d'un tableau de bord commun.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.01cm}|>{\raggedright\arraybackslash}p{5.67cm}|>{\raggedright\arraybackslash}p{5.12cm}|}
+\caption{Problèmes observés dans les procédures administratives}\label{tab:auto-8716}\\
+\hline
+\textbf{Problème} & \textbf{Conséquence} & \textbf{Réponse proposée} \\ \hline
+Étapes mal comprises & Retards et dossiers incomplets & Guide progressif et documents utiles \\ \hline
+Pièces dispersées & Perte de temps et doublons & Téléversement associé à la demande \\ \hline
+Statut peu visible & Multiplication des demandes d'information & Suivi par statut et historique \\ \hline
+Correction imprécise & Nouvel envoi non conforme & Note administrative et document ciblé \\ \hline
+Opportunités peu centralisées & Faible visibilité commerciale & Module expositions et produits \\ \hline
+\end{longtable}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/figure-01.png}
+\caption{Écosystème simplifié de l'accompagnement des coopératives}
+\label{fig:auto-1}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\section{Conclusion}
+Le contexte met en évidence un besoin de coordination, de pédagogie et de traçabilité. La solution numérique doit rester un outil d'appui : elle facilite la préparation et le suivi, mais ne se substitue ni aux contrôles institutionnels ni aux procédures légales. Le chapitre suivant traduit ces constats en exigences fonctionnelles et non fonctionnelles.
+
+\textbf{CHAPITRE 2}
+
+\textbf{Analyse des besoins et cahier des charges}
+
+\textit{Transformer les difficultés observées en exigences vérifiables}
+
+\chapter{Analyse des besoins et cahier des charges}
+\minitoc
+\thispagestyle{MyStyle}
+\clearpage
+\section{Introduction}
+L'analyse des besoins définit le périmètre utile du projet et évite de développer des fonctions sans lien avec le problème. Elle distingue les acteurs, leurs droits, les scénarios attendus et les qualités globales du système.
+
+\section{Problématique détaillée}
+Le parcours d'une coopérative combine information, constitution d'un dossier, transmission de pièces, échanges avec l'administration et recherche d'opportunités. Lorsque ces dimensions sont traitées séparément, l'utilisateur perd la vision d'ensemble. L'administrateur, quant à lui, doit reconstituer l'historique et vérifier manuellement l'état de chaque document.
+
+La problématique technique consiste donc à construire un système multi-rôles dans lequel les données restent cohérentes, les fichiers sont contrôlés, les actions sensibles sont protégées et l'interface s'adapte au français comme à l'arabe. La solution doit aussi fonctionner sur mobile, éviter les messages techniques et préserver une identité visuelle professionnelle.
+
+\section{Objectifs du projet}
+• Centraliser les informations et les ressources utiles à la création et au suivi d'une coopérative.
+
+• Permettre à une coopérative authentifiée de créer, modifier et supprimer ses propres demandes.
+
+• Associer à chaque demande une référence lisible de type COOP-AAAAMMJJ-NNNN.
+
+• Organiser le téléversement et le contrôle des documents requis.
+
+• Offrir à l'administration une vision synthétique et des actions de validation.
+
+• Maintenir un historique des changements et des observations.
+
+• Notifier les acteurs concernés sans exposer les données d'une autre coopérative.
+
+• Valoriser les documents officiels, expositions et produits régionaux.
+
+• Assurer une expérience bilingue, responsive et exploitable en démonstration.
+
+\section{Solution proposée}
+Taâwoun est organisée autour d'un portail public et de deux espaces protégés. Le portail présente la mission du service, les étapes, les documents utiles, les expositions et les produits. L'espace coopérative regroupe la création de demande, le suivi du dossier, le téléversement des pièces, les messages et le profil. L'espace administration centralise les demandes, les indicateurs, les contenus et les comptes internes.
+
+\begin{tcolorbox}[colback=TaawounLight,colframe=TaawounGreen,boxrule=0.5pt,arc=2mm]
+Principe UX
+Afficher une action compréhensible plutôt qu'un état technique : « Statut mis à jour », « Document téléversé », « À corriger », ou « Aucune action requise ».
+\end{tcolorbox}
+\section{Acteurs du système}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.62cm}|>{\raggedright\arraybackslash}p{3.98cm}|>{\raggedright\arraybackslash}p{8.20cm}|}
+\caption{Acteurs du système}\label{tab:auto-97422}\\
+\hline
+\textbf{Acteur} & \textbf{Objectif} & \textbf{Principaux droits} \\ \hline
+Visiteur & Comprendre l'offre d'accompagnement & Consulter les pages publiques, documents, expositions et produits \\ \hline
+Utilisateur coopérative & Déposer et suivre son dossier & Créer un compte, gérer ses demandes, téléverser ses documents, lire ses notifications \\ \hline
+Administrateur & Examiner et piloter les dossiers & Changer les statuts, contrôler les pièces, gérer les contenus, administrateurs et exports \\ \hline
+\end{longtable}
+\section{Description détaillée des cas d'utilisation}
+Les cas d'utilisation suivants décrivent les scénarios essentiels du système. Ils précisent les acteurs, les conditions d'exécution, le déroulement nominal et les situations alternatives afin de rendre les exigences vérifiables.
+
+\subsection{Soumettre une demande de coopérative}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\columncolor{TaawounLight}}p{3.2cm}|X|}\hline
+\textbf{Acteur principal} & Utilisateur représentant une coopérative. \\ \hline
+\textbf{Préconditions} & Compte actif, utilisateur authentifié et aucune soumission concurrente en cours. \\ \hline
+\textbf{Scénario nominal} & 1. L'utilisateur ouvre le formulaire. 2. Il renseigne les informations obligatoires. 3. Le système valide les données. 4. La demande est enregistrée. 5. Une référence COOP lisible est générée et affichée. \\ \hline
+\textbf{Alternatives / exceptions} & Les champs invalides sont signalés sans effacer les données saisies. Un double clic ne crée pas de seconde demande. \\ \hline
+\textbf{Postconditions} & La demande appartient à l'utilisateur, possède un statut initial et apparaît dans « Mon dossier ». \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Déposer ou corriger un document}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\columncolor{TaawounLight}}p{3.2cm}|X|}\hline
+\textbf{Acteur principal} & Utilisateur représentant une coopérative. \\ \hline
+\textbf{Préconditions} & Utilisateur authentifié, demande existante et document demandé dans la checklist. \\ \hline
+\textbf{Scénario nominal} & 1. L'utilisateur sélectionne la pièce. 2. Le frontend vérifie le format et la taille. 3. Le fichier est envoyé avec progression. 4. Le backend contrôle à nouveau le fichier. 5. La pièce apparaît avec son statut. \\ \hline
+\textbf{Alternatives / exceptions} & Un fichier non autorisé ou supérieur à 5 Mo est refusé avec un message compréhensible. Une pièce à corriger peut être remplacée. \\ \hline
+\textbf{Postconditions} & Le document est rattaché à la bonne demande et devient disponible pour le contrôle administratif. \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Examiner une demande}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\columncolor{TaawounLight}}p{3.2cm}|X|}\hline
+\textbf{Acteur principal} & Administrateur. \\ \hline
+\textbf{Préconditions} & Compte administrateur actif et demande accessible depuis le tableau de bord. \\ \hline
+\textbf{Scénario nominal} & 1. L'administrateur consulte les informations et les pièces. 2. Il valide les documents conformes ou marque les pièces manquantes. 3. Il ajoute une observation si nécessaire. 4. Il modifie le statut du dossier. \\ \hline
+\textbf{Alternatives / exceptions} & Une demande incomplète est retournée pour correction. Une action non autorisée est rejetée par l'API. \\ \hline
+\textbf{Postconditions} & Le statut, la note et l'historique sont enregistrés ; la coopérative reçoit une notification. \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Gérer une exposition}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\columncolor{TaawounLight}}p{3.2cm}|X|}\hline
+\textbf{Acteur principal} & Administrateur. \\ \hline
+\textbf{Préconditions} & Compte administrateur actif. \\ \hline
+\textbf{Scénario nominal} & 1. L'administrateur saisit les informations françaises et, si disponibles, arabes. 2. Il joint éventuellement une image JPG, PNG ou WebP. 3. L'API valide et enregistre l'événement. 4. La carte devient visible sur la page publique. \\ \hline
+\textbf{Alternatives / exceptions} & Sans image, seule la carte concernée conserve son cadre coloré. Les images des autres événements restent inchangées. \\ \hline
+\textbf{Postconditions} & L'exposition peut être consultée publiquement puis modifiée ou supprimée par un administrateur. \\ \hline
+\end{tabularx}
+\end{table}
+\section{Besoins fonctionnels}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.04cm}|>{\raggedright\arraybackslash}p{10.76cm}|}
+\caption{Besoins fonctionnels par module}\label{tab:auto-44062}\\
+\hline
+\textbf{Module} & \textbf{Exigence principale} \\ \hline
+Site public & Présenter l'accompagnement, les coordonnées, les étapes et les accès principaux. \\ \hline
+Authentification & Inscription coopérative, connexion, déconnexion vers l'accueil et séparation des rôles. \\ \hline
+Création de demande & Saisie contrôlée, conservation des valeurs, blocage du double envoi et référence de suivi. \\ \hline
+Mon dossier & Sélection de la demande, statut, prochaine étape, note admin, modification et suppression. \\ \hline
+Documents & Checklist obligatoire, PDF/JPG/PNG, maximum 5 Mo, progression et remplacement. \\ \hline
+Tableau de bord admin & Indicateurs, recherche, filtres, activité récente et raccourcis de gestion. \\ \hline
+Gestion des demandes & Consultation détaillée, changement de statut, note et historique. \\ \hline
+Validation documentaire & Marquer manquant, reçu, valide ou à corriger, avec commentaire. \\ \hline
+Documents utiles & Ajouter, modifier, supprimer et télécharger des PDF officiels. \\ \hline
+Expositions & CRUD, contenu FR/AR, image facultative et candidature publique. \\ \hline
+Produits locaux & Présenter des filières et données régionales dans un objectif de valorisation. \\ \hline
+Notifications & Compteur non lu, filtrage par propriétaire, lecture individuelle ou globale. \\ \hline
+Export Excel & Exporter une demande ou une vue consolidée lisible dans Excel. \\ \hline
+Gestion des administrateurs & Créer et supprimer des comptes internes selon les règles définies. \\ \hline
+Bilinguisme & Bouton de langue, RTL, absence de flash français et nombres/téléphones non inversés. \\ \hline
+\end{longtable}
+\section{Besoins non fonctionnels}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.46cm}|>{\raggedright\arraybackslash}p{11.34cm}|}
+\caption{Besoins non fonctionnels}\label{tab:auto-2627}\\
+\hline
+\textbf{Catégorie} & \textbf{Exigences} \\ \hline
+Sécurité & Authentification par jeton, mots de passe hachés, contrôle des rôles, contrôle de propriété, validation des fichiers. \\ \hline
+Performance & Pages optimisées, appels API ciblés, build de production et chargements explicites. \\ \hline
+Utilisabilité & Messages simples, actions visibles, références lisibles, navigation cohérente. \\ \hline
+Maintenabilité & Séparation frontend/backend, architecture MVC, services, repositories et migrations. \\ \hline
+Responsive & Affichage adapté aux écrans desktop, tablette et mobile. \\ \hline
+Intégrité & Clés étrangères, valeurs de statut contrôlées, relations entre demandes et documents. \\ \hline
+Accessibilité bilingue & Contenu FR/AR, sens RTL, persistance de langue et téléphone en LTR. \\ \hline
+\end{longtable}
+\section{Contraintes du projet}
+• Durée limitée du stage et nécessité de prioriser le parcours principal.
+
+• Utilisation de Microsoft SQL Server et dépendance aux pilotes SQLSRV/PDO\_SQLSRV pour PHP.
+
+• Séparation des processus de développement Next.js et PHP.
+
+• Stockage local des fichiers dans la version de démonstration.
+
+• Nécessité de préserver les données existantes lors des migrations successives.
+
+• Qualité variable de la connexion et importance du mobile dans le contexte visé.
+
+• Absence d'un service d'envoi d'e-mails transactionnels dans le périmètre actuel.
+
+\section{Planning prévisionnel}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.63cm}|>{\raggedright\arraybackslash}p{7.35cm}|>{\raggedright\arraybackslash}p{5.82cm}|}
+\caption{Planning prévisionnel du stage}\label{tab:auto-50490}\\
+\hline
+\textbf{Semaine} & \textbf{Activités principales} & \textbf{Livrables} \\ \hline
+Semaine 1 & Analyse du contexte, recueil des besoins, définition des rôles et modélisation initiale. & Cahier des charges, cas d'utilisation, schéma de données. \\ \hline
+Semaine 2 & Mise en place du frontend, de l'API PHP MVC, de SQL Server et de l'authentification. & Architecture opérationnelle et comptes utilisateurs. \\ \hline
+Semaine 3 & Demandes, documents, suivi, administration, statuts et export Excel. & Cycle principal fonctionnel. \\ \hline
+Semaine 4 & Expositions, contenus, bilinguisme, notifications, responsive, corrections et build. & Version de démonstration et documentation. \\ \hline
+\end{longtable}
+Ce planning représente une organisation synthétique sur un mois. Dans le déroulement réel, plusieurs améliorations ont été ajoutées de manière itérative après observation des interfaces : navigation mobile, qualité de l'arabe, images d'exposition, prévention du double envoi, messages d'action et notifications coopératives.
+
+\section{Critères d'acceptation}
+• Une coopérative ne consulte et ne modifie que ses propres demandes.
+
+• Un administrateur peut traiter le dossier sans créer une demande à la place d'une coopérative.
+
+• Une demande créée fournit une référence utilisateur et reste modifiable.
+
+• Les documents invalides ou trop volumineux sont refusés avec une explication.
+
+• Une correction administrative apparaît dans Mon dossier et dans les notifications.
+
+• Le passage en arabe n'affiche pas brièvement la version française.
+
+• Une exposition sans image conserve un cadre coloré sans supprimer les images des autres cartes.
+
+• La déconnexion ramène vers la page d'accueil.
+
+\section{Conclusion}
+Le cahier des charges définit un périmètre cohérent avec le temps de stage : le cycle de traitement du dossier est prioritaire, tandis que les fonctions de contenu et de valorisation complètent le service. La conception présentée dans le chapitre suivant traduit ces exigences en composants, séquences et données.
+
+\textbf{CHAPITRE 3}
+
+\textbf{Conception du système}
+
+\textit{Architecture, modèles, interactions et données}
+
+\chapter{Conception du système}
+\minitoc
+\thispagestyle{MyStyle}
+\clearpage
+\section{Introduction}
+La conception organise le système avant et pendant sa réalisation. Elle détermine comment les responsabilités sont réparties, comment les acteurs interagissent et comment les informations sont conservées. L'objectif est d'obtenir une base compréhensible, testable et évolutive.
+
+\section{Architecture générale}
+Taâwoun utilise une architecture en trois niveaux. Le navigateur exécute l'interface Next.js et envoie des requêtes HTTP à une API PHP. L'API applique les règles d'authentification et de métier, puis communique avec SQL Server. Cette séparation permet de faire évoluer l'interface sans mélanger la logique de données et de sécuriser les opérations sensibles côté serveur.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/diagram-architecture.png}
+\caption{Architecture générale séparant frontend, API et base de données}
+\label{fig:auto-2}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.04cm}|>{\raggedright\arraybackslash}p{9.19cm}|>{\raggedright\arraybackslash}p{3.57cm}|}
+\caption{Architecture générale}\label{tab:auto-44445}\\
+\hline
+\textbf{Niveau} & \textbf{Responsabilité} & \textbf{Technologie} \\ \hline
+Présentation & Pages, navigation, formulaires, langue, responsive et retours utilisateur & Next.js / React / TypeScript \\ \hline
+Application & Authentification, validation, règles métier, fichiers, exports et autorisations & PHP 8.2 / MVC / API JSON \\ \hline
+Données & Persistance relationnelle, contraintes, historique et lectures & Microsoft SQL Server / SSMS \\ \hline
+\end{longtable}
+\section{Architecture MVC du backend}
+Le backend s'appuie sur le modèle MVC, complété par des services et des repositories. Les routes associent une URL et une méthode HTTP à un contrôleur. Le contrôleur vérifie le contexte, appelle un service et transforme le résultat en réponse JSON. Le service porte les règles métier : validation des statuts, propriété d'une demande, formats de fichiers ou construction d'un export. Le repository exécute les requêtes SQL et convertit les lignes en structures utilisables.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.10cm}|>{\raggedright\arraybackslash}p{4.69cm}|>{\raggedright\arraybackslash}p{8.02cm}|}
+\caption{Architecture MVC du backend}\label{tab:auto-41634}\\
+\hline
+\textbf{Couche} & \textbf{Rôle} & \textbf{Exemples dans Taâwoun} \\ \hline
+Routes & Déclarer les points d'entrée HTTP & Authentification, demandes, documents, expositions, notifications \\ \hline
+Contrôleurs & Gérer requête, autorisation et réponse & CooperativeRequestController, ExhibitionController \\ \hline
+Services & Appliquer les règles fonctionnelles & CooperativeRequestService, RequestDocumentService \\ \hline
+Repositories & Lire et écrire dans SQL Server & CooperativeRequestRepository, RequestActivityLogRepository \\ \hline
+Modèle de données & Garantir les relations et contraintes & Tables, clés étrangères, migrations \\ \hline
+\end{longtable}
+\section{Diagramme de cas d'utilisation}
+Le diagramme distingue trois acteurs. Le visiteur consulte le portail. L'utilisateur coopérative s'authentifie, gère ses demandes et ses documents. L'administrateur examine les dossiers, contrôle les pièces et administre les contenus. Les opérations sensibles sont liées à une vérification de rôle et, pour la coopérative, à une vérification de propriété.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/diagram-use-cases-global.png}
+\caption{Vue globale des cas d'utilisation de Taâwoun}
+\label{fig:use-cases-global}
+\vspace{0.3cm}
+\raggedright\textit{Source : élaboration personnelle.}
+\end{figure}
+\clearpage
+
+La vue globale est complétée par deux diagrammes détaillés. Le premier présente les actions disponibles dans l'espace coopérative. Le second décrit les responsabilités réservées à l'administration.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth,height=0.76\textheight,keepaspectratio]{images/diagram-use-cases-cooperative.png}
+\caption{Cas d'utilisation de l'espace coopérative}
+\label{fig:use-cases-cooperative}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth,height=0.76\textheight,keepaspectratio]{images/diagram-use-cases-admin.png}
+\caption{Cas d'utilisation de l'espace administrateur}
+\label{fig:use-cases-admin}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\section{Diagramme de classes et modèle du domaine}
+Le domaine fonctionnel comprend les utilisateurs et leurs rôles, les coopératives, les demandes, les documents, les événements d'activité, les notifications lues, les expositions et les documents officiels. Une demande appartient à un compte coopératif et référence une coopérative. Plusieurs documents et plusieurs événements d'activité peuvent être associés à la même demande.
+
+Dans l'implémentation, certaines informations variables du formulaire sont conservées dans une charge JSON au niveau de cooperative\_requests, tandis que les informations structurantes sont également enregistrées dans cooperatives. Cette combinaison facilite l'évolution du formulaire, mais demande une validation rigoureuse et une stratégie de migration si les champs deviennent critiques.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagram-classes.png}
+\caption{Diagramme de classes du domaine Taâwoun}
+\label{fig:diagramme-classes}
+\vspace{0.3cm}
+\raggedright\textit{Source : élaboration personnelle.}
+\end{figure}
+\clearpage
+
+\section{Diagrammes de séquence}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-login.png}
+\caption{Séquence de connexion}
+\label{fig:sequence-connexion}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-create-request.png}
+\caption{Séquence de création d'une demande}
+\label{fig:sequence-creation-demande}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-upload-document.png}
+\caption{Séquence de téléversement}
+\label{fig:sequence-televersement}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-admin-validation.png}
+\caption{Séquence de validation}
+\label{fig:sequence-validation-administrative}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-export-excel.png}
+\caption{Séquence d'export}
+\label{fig:sequence-export-excel}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\section{Conception de la base de données}
+La base cooperative regroupe les données de sécurité, de suivi, de contenu et d'exploitation. Des migrations successives ont ajouté les jetons, les journaux d'activité, les lectures de notifications, les images d'exposition et les champs arabes. Cette approche permet de faire évoluer une base existante sans recréer l'ensemble du schéma.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/model-relational.png}
+\caption{Modèle relationnel de la base Taâwoun}
+\label{fig:modele-relationnel}
+\vspace{0.3cm}
+\raggedright\textit{Source : élaboration personnelle.}
+\end{figure}
+\clearpage
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.20cm}|>{\raggedright\arraybackslash}p{9.60cm}|}
+\caption{Conception de la base de données}\label{tab:auto-498}\\
+\hline
+\textbf{Table} & \textbf{Rôle} \\ \hline
+roles & Profils admin, cooperative et agent. \\ \hline
+users & Comptes, identité, contact, hash de mot de passe et statut. \\ \hline
+auth\_tokens & Jetons hachés, expiration et révocation. \\ \hline
+cooperatives & Informations structurées de la coopérative. \\ \hline
+cooperative\_requests & Demande, propriétaire, statut, payload et dates. \\ \hline
+request\_documents & Type de pièce, chemin, statut et date d'envoi. \\ \hline
+request\_activity\_logs & Historique des statuts, pièces et notes. \\ \hline
+notification\_reads & Association entre activité lue et utilisateur. \\ \hline
+exhibitions & Contenu FR/AR, état, mise en avant et image facultative. \\ \hline
+exhibition\_applications & Candidatures publiques avec référence. \\ \hline
+official\_documents & Documents utiles téléchargeables. \\ \hline
+regions / provinces / categories & Référentiels territoriaux et sectoriels. \\ \hline
+\end{longtable}
+\section{Dictionnaire de données - extrait}
+{\scriptsize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.57cm}|>{\raggedright\arraybackslash}p{2.04cm}|>{\raggedright\arraybackslash}p{4.72cm}|>{\raggedright\arraybackslash}p{4.47cm}|}
+\caption{Dictionnaire de données - extrait}\label{tab:auto-94755}\\
+\hline
+\textbf{Table.champ} & \textbf{Type logique} & \textbf{Description} & \textbf{Règle} \\ \hline
+users.email & Texte & Adresse utilisée pour la connexion & Unique et obligatoire \\ \hline
+users.password\_hash & Texte & Empreinte sécurisée du mot de passe & Jamais exposée au frontend \\ \hline
+cooperative\_requests.status & Énumération & État courant du dossier & Valeur contrôlée par le service \\ \hline
+cooperative\_requests.payload & JSON & Données complémentaires du formulaire & Validées avant sauvegarde \\ \hline
+request\_documents.status & Énumération & Manquant, reçu, valide, à corriger & Modifiable par admin \\ \hline
+request\_activity\_logs.note & Texte & Observation de correction ou suivi & Facultative, visible selon contexte \\ \hline
+notification\_reads.read\_at & Date/heure & Moment de lecture & Unique par activité/utilisateur \\ \hline
+exhibitions.image\_url & Chemin public & Image facultative de l'événement & JPG, PNG ou WebP \\ \hline
+exhibitions.title\_ar & Texte arabe & Titre spécifique à la langue arabe & Facultatif avec repli français \\ \hline
+\end{longtable}
+}
+\section{Conception des interfaces}
+L'identité visuelle s'appuie sur un vert foncé évoquant la confiance et le territoire, un orange pour les actions et une couleur crème pour les fonds. Le logo Taâwoun est utilisé comme repère de navigation. Sur les espaces connectés, un clic sur la marque permet de revenir à l'accueil, tandis que la navigation mobile conserve un accès clair au tableau de bord ou à Mon dossier.
+
+Les cartes d'exposition utilisent une zone visuelle stable. Lorsqu'une image est disponible, elle s'affiche dans cette zone. Lorsqu'aucune image n'a été fournie, la carte conserve un cadre coloré plutôt que d'utiliser une image générique. Ce choix respecte le contenu réel et évite qu'un nouvel événement sans photo ne modifie les autres cartes.
+
+En arabe, le sens global passe en RTL, mais les numéros de téléphone restent en LTR. La langue enregistrée est appliquée avant l'affichage afin d'éviter un passage visible du français vers l'arabe. Les libellés de documents et les informations propres aux expositions disposent de traductions dédiées.
+
+\section{Sécurité et autorisations}
+• Les mots de passe sont hachés côté serveur.
+
+• Les jetons d'authentification sont stockés sous forme d'empreinte et peuvent être révoqués.
+
+• Les routes administratives refusent les comptes coopératifs.
+
+• Une coopérative ne peut consulter, modifier, supprimer ou téléverser que pour ses propres demandes.
+
+• Les notifications coopératives sont filtrées par propriétaire et par type d'activité administrative.
+
+• Les fichiers sont contrôlés par extension, type MIME et taille avant stockage.
+
+• Les identifiants techniques ne sont pas utilisés comme référence publique lorsque ce n'est pas nécessaire.
+
+\section{Conclusion}
+La conception traduit les besoins en une architecture modulaire et en relations de données cohérentes. Elle fournit un cadre pour la réalisation et les tests. Le chapitre suivant présente les choix technologiques et les fonctions effectivement mises en œuvre.
+
+
+\chapter{Réalisation, tests et évaluation}
+\minitoc
+\thispagestyle{MyStyle}
+\clearpage
+\section{Introduction}
+Cette partie décrit l'environnement de développement, l'organisation du code et les fonctionnalités réalisées. L'objectif n'est pas de reproduire le code source, mais d'expliquer les choix, les mécanismes et la manière dont ils répondent au cahier des charges.
+
+\section{Environnement de développement}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.30cm}|>{\raggedright\arraybackslash}p{9.50cm}|}
+\caption{Environnement et technologies de développement}\label{tab:auto-79794}\\
+\hline
+\textbf{Outil} & \textbf{Usage dans le projet} \\ \hline
+Visual Studio Code & Édition et navigation dans le frontend et le backend. \\ \hline
+Node.js / npm & Installation des dépendances et exécution de Next.js. \\ \hline
+Next.js 15 / React 19 / TypeScript & Frontend, routage App Router et composants typés. \\ \hline
+PHP 8.2 / Composer & API, autoloading, tests et exécution du serveur local. \\ \hline
+SQL Server / SSMS & Conception, migration, alimentation et inspection de la base. \\ \hline
+SQLSRV / PDO\_SQLSRV & Connexion entre PHP et Microsoft SQL Server. \\ \hline
+Git / GitHub & Versionnement, partage et sauvegarde du travail. \\ \hline
+\end{longtable}
+\section{Frontend avec Next.js}
+Next.js a été retenu pour son routage basé sur les fichiers, la possibilité de combiner composants serveur et composants client, l'organisation par layouts et la génération d'un build optimisé. Les pages publiques et les espaces connectés sont séparés, mais partagent les types d'API, le client HTTP et la gestion de langue.
+
+Les composants client sont utilisés lorsque l'interface dépend d'un état local, du stockage du navigateur, d'un formulaire ou d'un appel API. La structure permet de réutiliser des composants comme la checklist documentaire, la chronologie d'activité ou la cloche de notifications.
+
+\section{Backend avec PHP MVC}
+L'API reçoit et renvoie principalement du JSON. Les fichiers utilisent des requêtes multipart. La séparation entre contrôleurs, services et repositories facilite la maintenance : une modification d'interface n'impose pas de réécrire les règles métier, et les requêtes SQL restent regroupées dans une couche dédiée.
+
+Les réponses adressées aux utilisateurs évitent les détails techniques. Une erreur de base de données ou de pilote n'est pas affichée telle quelle ; elle est transformée en message exploitable, par exemple « Impossible d'enregistrer la demande pour le moment ».
+
+\section{Base de données SQL Server}
+SQL Server stocke les comptes, demandes, documents, contenus et journaux. Les scripts de migration sont ordonnés afin de créer le schéma initial puis d'ajouter les capacités apparues au cours du projet. Les seeders fournissent les rôles, référentiels et données de démonstration.
+
+Les contraintes de clé étrangère assurent la cohérence entre demande, document et activité. Les suppressions sensibles sont encadrées par l'application. Une sauvegarde complète de la base doit être réalisée avant la soutenance et avant toute migration sur l'environnement final.
+
+\section{Communication API}
+Le frontend utilise une URL d'API configurable par variable d'environnement. Lorsqu'un utilisateur est connecté, le jeton est transmis dans l'en-tête Authorization. Les réponses réussies transportent un objet data, tandis que les erreurs fournissent un message simple. Pour les téléchargements, le client reçoit un contenu binaire et déclenche l'enregistrement local.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.82cm}|>{\raggedright\arraybackslash}p{7.58cm}|>{\raggedright\arraybackslash}p{4.40cm}|}
+\caption{Communication API}\label{tab:auto-50131}\\
+\hline
+\textbf{Méthode} & \textbf{Exemple d'usage} & \textbf{Résultat} \\ \hline
+GET & Lister les demandes ou expositions & Données sans modification \\ \hline
+POST & Créer une demande ou téléverser un fichier & Nouvelle ressource \\ \hline
+PUT & Modifier un statut, un profil ou un contenu & Ressource actualisée \\ \hline
+DELETE & Supprimer une demande ou un contenu admin & Confirmation d'action \\ \hline
+\end{longtable}
+\section{Authentification et rôles}
+L'inscription publique crée un compte de type cooperative. Les comptes administrateurs sont gérés depuis l'espace interne. Après connexion, le frontend conserve les informations utiles à la session et le backend demeure l'autorité de contrôle. Les pages sont protégées par des gardes de rôle, mais chaque route sensible applique également son propre contrôle côté API.
+
+La déconnexion révoque la session puis redirige vers l'accueil. L'administrateur ne voit pas une action « Nouvelle demande », car la création d'un dossier appartient au rôle coopérative.
+
+\section{Support français / arabe}
+La langue est disponible sur les pages publiques et connectées. Le choix est mémorisé et appliqué au document HTML. En mode arabe, la direction générale est RTL et les libellés sont remplacés. Les champs numériques et téléphoniques conservent toutefois une direction LTR afin de ne pas inverser la lecture.
+
+Une difficulté spécifique concernait le flash de contenu français avant l'hydratation de la page. Un mécanisme de préférence appliqué avant le rendu et une garde d'hydratation empêchent désormais l'affichage temporaire du français lorsque l'arabe est déjà sélectionné.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/figure-10.png}
+\caption{Flux de préparation de la langue avant affichage}
+\label{fig:auto-10}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\section{Gestion des demandes et validation du formulaire}
+Le formulaire de création distingue clairement les champs obligatoires et facultatifs. Les erreurs apparaissent près du champ concerné en français ou en arabe. Les données saisies restent présentes lorsqu'une validation échoue. Le nombre de membres doit être au moins égal à cinq, le taux de femmes doit rester entre zéro et cent, et les coordonnées suivent des règles de forme.
+
+Un verrou immédiat complète l'état de chargement afin d'empêcher un double clic très rapide de créer deux demandes. Après succès, une référence COOP est mise en avant. L'utilisateur peut ensuite commencer le téléversement ou poursuivre plus tard dans Mon dossier.
+
+\section{Gestion des fichiers}
+Les documents de demande acceptent les formats PDF, JPG et PNG, avec une taille maximale de 5 Mo. Le frontend contrôle le fichier avant envoi, puis affiche une progression réelle. Le backend vérifie à nouveau l'extension, le type MIME et la taille avant de déplacer le fichier dans le stockage associé à la demande.
+
+La checklist distingue les états manquant, reçu, valide et à corriger. L'administrateur peut joindre une note. Lorsqu'un document est remplacé, la progression et le résumé des pièces à compléter sont actualisés.
+
+\section{Amélioration de « Mon dossier »}
+La page Mon dossier commence par un résumé de la demande sélectionnée : référence, statut, prochaine étape, nombre de pièces à compléter et dernier message administratif. L'action proposée varie selon la situation. Un dossier approuvé n'exige aucune action ; un dossier incomplet dirige vers le téléversement ; un dossier rejeté invite à consulter les messages.
+
+Les noms de documents sont localisés en arabe. Après un téléversement, la checklist parent et l'historique sont rechargés afin d'éviter qu'un document continue d'apparaître comme manquant. La référence est affichée dans la liste des demandes sans exposer inutilement l'identifiant SQL.
+
+\section{Notifications}
+Les notifications administratives et coopératives utilisent le journal d'activité et une table de lecture. Pour la coopérative, la requête sélectionne uniquement les activités produites par un administrateur et associées à ses propres demandes. Les changements de statut, pièces manquantes, corrections et notes sont transformés en messages localisés.
+
+Une cloche avec compteur est affichée dans les pages connectées /creer, /mon-dossier et /profil, mais pas sur la page d'accueil publique. L'utilisateur peut ouvrir une notification, marquer une entrée ou toutes les entrées comme lues, puis accéder directement à la demande concernée. Un rafraîchissement périodique permet de recevoir les changements sans recharger manuellement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/figure-11.png}
+\caption{Flux des notifications destinées aux coopératives}
+\label{fig:auto-11}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\section{Gestion des expositions}
+L'administrateur peut créer, modifier et supprimer une exposition. Une image JPG, PNG ou WebP est facultative. Lorsqu'elle est fournie, elle est enregistrée dans le répertoire public des expositions et son chemin est stocké en base. Lorsqu'elle est absente, seule la carte concernée conserve son cadre coloré ; les images des autres événements ne sont ni remplacées ni supprimées.
+
+Chaque exposition peut posséder des champs arabes dédiés pour le titre, le lieu, la région, la période, la catégorie, le résumé et le public cible. Le portail utilise ces données événement par événement plutôt qu'un tableau parallèle dépendant de l'ordre, ce qui évite les traductions associées au mauvais événement.
+
+\section{Gestion des documents utiles}
+Le portail met à disposition des formulaires et guides officiels. L'administrateur peut téléverser un PDF, définir son titre, sa catégorie, sa description et son ordre, puis modifier ou supprimer l'entrée. Le visiteur consulte une bibliothèque claire et télécharge directement le document.
+
+\section{Export Excel}
+L'export rassemble les informations de la coopérative, de la demande et du contact. Le fichier utilise plusieurs feuilles lorsque cela améliore la lecture et inclut une vue synthétique. Les noms de feuilles sont nettoyés pour respecter les contraintes Excel. Les caractères français sont encodés de manière adaptée et les colonnes disposent de largeurs lisibles.
+
+\section{Préparation production / démonstration}
+Le frontend dispose des commandes de build et de démarrage en mode production. La configuration génère une sortie autonome, désactive l'en-tête révélant Next.js, active la compression et définit des métadonnées Taâwoun. Des modèles de variables d'environnement de production sont fournis séparément pour le frontend et le backend.
+
+La compilation a validé le code frontend, le typage TypeScript et la génération des pages statiques. Sur un dossier synchronisé OneDrive, la collecte finale des traces peut être plus lente ; pour une livraison réelle, il est conseillé d'exécuter le build dans un répertoire local non synchronisé ou d'augmenter le délai disponible.
+
+\section{Captures des interfaces}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-home-fr-part-1.png}
+\caption{Page d'accueil en français - présentation et accès principaux}
+\label{fig:interface-home-fr-1}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-home-fr-part-2.png}
+\caption{Page d'accueil en français - services et mission d'accompagnement}
+\label{fig:interface-home-fr-2}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-home-fr-part-3.png}
+\caption{Page d'accueil en français - programmes et produits régionaux}
+\label{fig:interface-home-fr-3}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-home-fr-part-4.png}
+\caption{Page d'accueil en français - expositions, documents et pied de page}
+\label{fig:interface-home-fr-4}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-home-ar-part-1.png}
+\caption{Page d'accueil en arabe - présentation et accès principaux}
+\label{fig:interface-home-ar-1}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-home-ar-part-2.png}
+\caption{Page d'accueil en arabe - services et mission d'accompagnement}
+\label{fig:interface-home-ar-2}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-home-ar-part-3.png}
+\caption{Page d'accueil en arabe - programmes et produits régionaux}
+\label{fig:interface-home-ar-3}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-home-ar-part-4.png}
+\caption{Page d'accueil en arabe - expositions, documents et pied de page}
+\label{fig:interface-home-ar-4}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-login.png}
+\caption{Interface de connexion à Taâwoun}
+\label{fig:interface-login}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-register.png}
+\caption{Interface de création d'un compte coopératif}
+\label{fig:interface-register}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-products-part-1.png}
+\caption{Page des produits - présentation et activités principales}
+\label{fig:interface-products-1}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-products-part-2.png}
+\caption{Page des produits - filières arboriculture et élevage}
+\label{fig:interface-products-2}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-products-part-3.png}
+\caption{Page des produits - produits du terroir, services et autres activités}
+\label{fig:interface-products-3}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-public-documents.png}
+\caption{Centre documentaire public et documents utiles}
+\label{fig:interface-public-documents}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/exposition-public-image-upload.png}
+\caption{Page publique des expositions avec l'image téléversée par l'administrateur}
+\label{fig:interface-public-exhibitions}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-cooperative-creation.png}
+\caption{Formulaire complet et étapes officielles de création d'une coopérative}
+\label{fig:interface-cooperative-creation}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-cooperative-dossier.png}
+\caption{Espace coopératif : suivi du dossier, documents et messages administratifs}
+\label{fig:interface-cooperative-dossier}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-user-profile.png}
+\caption{Gestion du profil et modification des informations du compte coopératif}
+\label{fig:interface-user-profile}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-admin-dashboard.png}
+\caption{Tableau de bord principal de l'administrateur}
+\label{fig:interface-admin-dashboard}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-admin-request-review.png}
+\caption{Examen administratif d'une demande et contrôle des documents}
+\label{fig:interface-admin-request-review}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-admin-documents.png}
+\caption{Interface de gestion des documents utiles}
+\label{fig:interface-admin-documents}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-admin-administrators.png}
+\caption{Interface de gestion des comptes administrateurs}
+\label{fig:interface-admin-administrators}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-admin-notifications.png}
+\caption{Centre de notifications de l'espace administrateur}
+\label{fig:interface-admin-notifications}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/exposition-admin-image-selection.png}
+\caption{Ajout d'une exposition avec sélection facultative d'une image}
+\label{fig:interface-admin-exhibition-upload}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-excel-summary.png}
+\caption{Feuille de synthèse du fichier Excel exporté}
+\label{fig:interface-excel-summary}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/interface-excel-province.png}
+\caption{Feuille provinciale du fichier Excel exporté}
+\label{fig:interface-excel-province}
+\end{figure}
+\clearpage
+\section{Conclusion}
+La réalisation couvre le parcours complet depuis l'information publique jusqu'à la validation administrative. Les améliorations apportées au fil des essais ont renforcé la cohérence de l'arabe, la navigation mobile, la robustesse des formulaires, la traçabilité et la communication entre les rôles. Le chapitre suivant vérifie ces résultats.
+
+\section{Introduction}
+Les tests ont pour objectif de vérifier que chaque fonction répond au cahier des charges et que les rôles restent correctement séparés. Ils couvrent les scénarios normaux, les erreurs de saisie, les fichiers invalides, le bilinguisme, le responsive et la préparation du build.
+
+\section{Environnement de test}
+Les validations ont été réalisées sur un poste Windows avec Google Chrome comme navigateur principal. Le frontend Next.js communique avec l'API PHP MVC exécutée localement, tandis que les données sont stockées dans Microsoft SQL Server. Les scénarios fonctionnels ont été vérifiés avec des comptes de démonstration coopératif et administrateur, en français et en arabe, sur des affichages ordinateur et mobile.
+
+\section{Stratégie de test}
+La stratégie associe des vérifications unitaires ou syntaxiques lorsque disponibles, des tests d'API, un contrôle TypeScript et des scénarios manuels de bout en bout. Le scénario principal commence par la création d'un compte coopératif et se termine par l'approbation et l'export de la demande.
+
+1. Créer un compte coopératif et se connecter.
+
+2. Déposer une demande valide et vérifier la référence.
+
+3. Téléverser plusieurs documents autorisés.
+
+4. Se connecter comme administrateur et examiner le dossier.
+
+5. Demander une correction avec une note.
+
+6. Vérifier la notification et remplacer le fichier.
+
+7. Valider le document, approuver la demande et exporter les données.
+
+8. Répéter les étapes essentielles en arabe et sur écran mobile.
+
+\section{Plan de tests fonctionnels}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.44cm}|>{\raggedright\arraybackslash}p{5.49cm}|>{\raggedright\arraybackslash}p{6.87cm}|}
+\caption{Plan de tests fonctionnels}\label{tab:auto-28005}\\
+\hline
+\textbf{ID} & \textbf{Scénario de validation} & \textbf{Résultat attendu} \\ \hline
+TF-01 & Créer un compte avec données valides & Compte cooperative créé et session possible \\ \hline
+TF-02 & Connexion admin / coopérative & Redirection vers l'espace correspondant \\ \hline
+TF-03 & Soumettre un formulaire incomplet & Erreurs locales, données conservées \\ \hline
+TF-04 & Double-cliquer sur l'envoi & Une seule demande créée \\ \hline
+TF-05 & Téléverser PDF/JPG/PNG < 5 Mo & Progression puis statut reçu \\ \hline
+TF-06 & Téléverser un fichier invalide & Refus avec message compréhensible \\ \hline
+TF-07 & Changer le statut avec note & Statut, historique et notification mis à jour \\ \hline
+TF-08 & Marquer un document à corriger & Pièce affichée en priorité dans Mon dossier \\ \hline
+TF-09 & Créer une exposition avec image & Image visible sur la bonne carte \\ \hline
+TF-10 & Créer une exposition sans image & Cadre coloré, autres images intactes \\ \hline
+TF-11 & Exporter une demande & Fichier Excel téléchargeable et lisible \\ \hline
+TF-12 & Marquer les notifications lues & Compteur décrémenté et lecture persistée \\ \hline
+\end{longtable}
+\section{Tests non fonctionnels}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{6.91cm}|>{\raggedright\arraybackslash}p{4.39cm}|}
+\caption{Tests non fonctionnels}\label{tab:auto-73311}\\
+\hline
+\textbf{ID} & \textbf{Dimension} & \textbf{Vérification} & \textbf{Critère} \\ \hline
+TNF-01 & Responsive & Accueil, formulaire, dashboard, menu et notifications en 390 px & Aucun débordement horizontal utile \\ \hline
+TNF-02 & Arabe & Navigation, formulaires, expositions, documents et messages & RTL correct et absence de flash français \\ \hline
+TNF-03 & Téléphone & Afficher et saisir un numéro en mode arabe & Ordre numérique conservé \\ \hline
+TNF-04 & Sécurité rôles & Appeler une route admin avec un compte coopératif & Réponse 403 \\ \hline
+TNF-05 & Propriété & Accéder à la demande d'une autre coopérative & Accès refusé \\ \hline
+TNF-06 & Fichiers & Extension trompeuse, MIME invalide, taille > 5 Mo & Rejet serveur \\ \hline
+TNF-07 & Build & Compiler la version frontend optimisée & Compilation, types et pages validés \\ \hline
+\end{longtable}
+\section{Problèmes rencontrés et solutions}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.31cm}|>{\raggedright\arraybackslash}p{5.67cm}|>{\raggedright\arraybackslash}p{6.82cm}|}
+\caption{Problèmes rencontrés et solutions retenues}\label{tab:auto-4227}\\
+\hline
+\textbf{Problème} & \textbf{Analyse} & \textbf{Solution retenue} \\ \hline
+Connexion SQL Server & Configuration de l'instance, pilote ou certificat & Variables d'environnement et vérification SQLSRV/PDO\_SQLSRV \\ \hline
+Interface arabe & Sens RTL, tailles et éléments numériques & Styles dédiés, LTR pour téléphone et contrôle mobile \\ \hline
+Flash français & Langue connue seulement après hydratation & Préférence appliquée avant rendu et garde d'hydratation \\ \hline
+Images d'exposition & Absence d'image affectant plusieurs cartes & Chemin stocké par événement et cadre coloré local \\ \hline
+Double soumission & Mise à jour d'état non instantanée & Verrou par référence en plus du bouton désactivé \\ \hline
+Téléversement & Formats, taille et manque de retour & Validation double et progression XMLHttpRequest \\ \hline
+Export Excel & Accents et structure des feuilles & Encodage, nettoyage des noms et largeurs explicites \\ \hline
+Navigation mobile & Retour dashboard/accueil peu visible & Menu mobile et liens de marque cohérents \\ \hline
+Build sous OneDrive & Collecte des traces plus lente & Build local non synchronisé pour la livraison \\ \hline
+\end{longtable}
+\section{Résultats obtenus}
+Le projet aboutit à un prototype avancé couvrant le cycle principal d'accompagnement. La coopérative dispose d'un espace personnel et d'une vision claire de ce qu'elle doit faire. L'administrateur peut prioriser les dossiers, communiquer une correction, contrôler les pièces et produire un export.
+
+Le bilinguisme ne se limite pas aux titres statiques : les événements possèdent des contenus arabes, les documents sont localisés et les notifications adaptent leur texte. Les retours utilisateur ont été améliorés afin d'éviter les messages de développeur. L'interface conserve l'identité vert, orange et crème sur les pages publiques comme connectées.
+
+\begin{tcolorbox}[colback=TaawounLight,colframe=TaawounGreen,boxrule=0.5pt,arc=2mm]
+Résultat central
+Taâwoun relie désormais le dépôt, le contrôle documentaire, la correction, la notification et l'approbation dans un même parcours traçable.
+\end{tcolorbox}
+\section{Limites du projet}
+• La version actuelle fonctionne principalement comme démonstration locale et nécessite une infrastructure pour un déploiement réel.
+
+• Les notifications sont internes à la plateforme et ne sont pas encore envoyées par e-mail ou SMS.
+
+• Le stockage des fichiers est local ; une exploitation à grande échelle demanderait un stockage objet et des sauvegardes automatisées.
+
+• Les contenus produits et expositions doivent être alimentés et validés par les responsables compétents.
+
+• Les tests automatisés end-to-end restent à étendre.
+
+• L'authentification ne constitue pas une identité officielle ou une signature électronique.
+
+\section{Perspectives d'amélioration}
+• Déployer la plateforme sur une infrastructure sécurisée avec HTTPS, supervision et sauvegardes.
+
+• Ajouter la récupération de mot de passe et l'authentification multifactorielle pour les administrateurs.
+
+• Envoyer des notifications par e-mail ou SMS en complément de la cloche interne.
+
+• Mettre en place des tests automatisés d'API, de composants et de parcours avec un pipeline CI.
+
+• Créer des tableaux de bord analytiques avancés par province, secteur, genre et état documentaire.
+
+• Intégrer un stockage objet et un antivirus pour les fichiers.
+
+• Étudier une application mobile ou une PWA pour les zones à connectivité limitée.
+
+• Prévoir, si le besoin institutionnel le justifie, des modules de financement, d'appel à projets ou de paiement.
+
+\section{Discussion}
+Le projet montre qu'une solution utile ne dépend pas uniquement du nombre de fonctionnalités. La qualité du parcours résulte aussi de décisions détaillées : ne pas afficher un identifiant SQL, expliquer la prochaine étape, préserver le sens d'un numéro de téléphone en arabe, ne pas inventer une image et ne pas exposer une notification appartenant à un autre utilisateur.
+
+La séparation technique a facilité ces ajustements. La même activité enregistrée côté backend alimente l'historique et les notifications, tandis que le frontend peut présenter cette information de manière différente selon le rôle. Cette cohérence est essentielle pour éviter des états contradictoires.
+
+\section{Apports personnels et professionnels}
+Ce stage a consolidé mes compétences en conception d'architectures web séparées, développement d'interfaces avec Next.js, structuration d'une API PHP MVC et modélisation de données sous SQL Server. Il m'a également appris à diagnostiquer des problèmes concrets liés aux autorisations, aux fichiers, au bilinguisme et aux environnements de développement.
+
+Sur le plan professionnel, le projet m'a amené à transformer un besoin métier en fonctionnalités vérifiables, à intégrer les retours d'utilisation et à privilégier des messages compréhensibles pour les coopératives. Cette démarche a renforcé mon autonomie, ma capacité d'analyse et mon attention à la qualité d'un service numérique.
+
+\section{Conclusion}
+Les tests proposés permettent de valider les fonctions et les qualités attendues. Avant la soutenance, un passage complet de bout en bout doit être réalisé avec des comptes de démonstration propres, des données réalistes et une sauvegarde de la base. Les anomalies constatées doivent être corrigées avant d'ajouter de nouvelles fonctionnalités.
+
+\chapter*{Conclusion générale et perspectives}
+\markboth{Conclusion générale et perspectives}{}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\thispagestyle{MyStyle}
+Le projet Taâwoun est né du constat que les coopératives ont besoin d'un accompagnement plus lisible pour comprendre les démarches, constituer leurs dossiers, transmettre les pièces et suivre les corrections. La solution réalisée centralise ces interactions dans une plateforme bilingue qui articule information publique, espace coopérative et administration.
+
+Sur le plan technique, le projet a permis de mettre en pratique la conception d'une architecture séparée, le développement d'un frontend avec Next.js, la réalisation d'une API PHP MVC, l'intégration de SQL Server, la gestion des rôles, la validation de fichiers, la génération Excel et le support du français et de l'arabe. Il a également renforcé les compétences liées au diagnostic d'interface, à la sécurité des autorisations et à la préparation d'une version de démonstration.
+
+La valeur principale de Taâwoun réside dans la continuité du parcours. La coopérative reçoit une référence, comprend son statut et connaît sa prochaine action ; l'administrateur possède une vue structurée, un historique et des moyens de communication. Les modules de documents utiles, d'expositions et de produits complètent cette logique par une dimension d'information et de valorisation.
+
+Le projet reste perfectible. Un déploiement institutionnel exigerait une validation organisationnelle, un hébergement sécurisé, des sauvegardes, davantage de tests automatisés et une politique de protection des données. Néanmoins, la version obtenue constitue une base solide et démontrable, capable d'évoluer vers un véritable service numérique territorial.
+
+\addcontentsline{toc}{chapter}{Références bibliographiques et webographiques}
+\renewcommand{\bibname}{Références bibliographiques et webographiques}
+\begin{thebibliography}{99}
+\bibitem{ref1}
+1. Office du Développement de la Coopération, « Qui sommes-nous ? » et missions de l'ODCO,\url{https://www.odco.gov.ma/qui-sommes-nous/}(consulté en juillet 2026).
+
+\bibitem{ref2}
+2. Office du Développement de la Coopération, « Votre coopérative », procédures et cadre juridique,\url{https://www.odco.gov.ma/votre-cooperative/}(consulté en juillet 2026).
+
+\bibitem{ref3}
+3. Office du Développement de la Coopération, Foire aux questions - loi n° 112-12 et constitution d'une coopérative,\url{https://www.odco.gov.ma/foire-aux-questions/}(consulté en juillet 2026).
+
+\bibitem{ref4}
+4. Office Régional de Mise en Valeur Agricole de Ouarzazate, « Missions »,\url{https://ormvao.ma/v1/missions/}(consulté en juillet 2026).
+
+\bibitem{ref5}
+5. Next.js, Documentation officielle de l'App Router,\url{https://nextjs.org/docs/app}(consulté en juillet 2026).
+
+\bibitem{ref6}
+6. Next.js, Documentation d'installation et commandes dev/build/start,\url{https://nextjs.org/docs/app/getting-started/installation}(consulté en juillet 2026).
+
+\bibitem{ref7}
+7. PHP Documentation Group, Manuel PHP,\url{https://www.php.net/manual/fr/}(consulté en juillet 2026).
+
+\bibitem{ref8}
+8. Microsoft, Documentation SQL Server,\url{https://learn.microsoft.com/sql/}(consulté en juillet 2026).
+
+\bibitem{ref9}
+9. Microsoft, Pilotes PHP pour SQL Server,\url{https://learn.microsoft.com/sql/connect/php/}(consulté en juillet 2026).
+
+\bibitem{ref10}
+10. Git, Documentation officielle,\url{https://git-scm.com/doc}(consulté en juillet 2026).
+
+\bibitem{ref11}
+11. Documentation interne du projet Taâwoun : scripts de migration, routes API, composants frontend et règles de validation, version de juillet 2026.
+
+\end{thebibliography}
+
+\chapter*{Annexes techniques}
+\markboth{Annexes techniques}{}
+\addcontentsline{toc}{chapter}{Annexes techniques}
+\thispagestyle{MyStyle}
+\appendix
+\renewcommand{\thesection}{A.\arabic{section}}
+\section{Annexe A - Scripts de base de données}
+Le dossier apps/backend/database contient sept migrations et deux seeders. Pour une nouvelle base, exécuter le schéma principal, puis les migrations de jetons, d'activité, de lecture des notifications, de renommage des ressources, d'image d'exposition et de contenu arabe. Le seeder principal ajoute les référentiels ; le seeder de présentation est facultatif.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.37cm}|>{\raggedright\arraybackslash}p{6.81cm}|>{\raggedright\arraybackslash}p{5.62cm}|}
+\caption{Scripts de migration de la base de données}\label{tab:auto-4966}\\
+\hline
+\textbf{Ordre} & \textbf{Fichier} & \textbf{Objet} \\ \hline
+1 & 001\_create\_core\_schema.sql & Base cooperative et tables principales \\ \hline
+2 & 002\_create\_auth\_tokens.sql & Sessions et révocation \\ \hline
+3 & 003\_create\_request\_activity\_logs.sql & Historique des actions \\ \hline
+4 & 004\_create\_notification\_reads.sql & Lecture des notifications \\ \hline
+5 & 005\_rename\_resources\_to\_official\_documents.sql & Normalisation des documents utiles \\ \hline
+6 & 006\_add\_exhibition\_image\_url.sql & Image facultative \\ \hline
+7 & 007\_add\_exhibition\_arabic\_fields.sql & Champs arabes \\ \hline
+8 & 001\_seed\_core\_data.sql & Rôles et données initiales \\ \hline
+9 & 002\_seed\_presentation\_data.sql & Données de démonstration facultatives \\ \hline
+\end{longtable}
+\section{Annexe B - Principaux points d'entrée API}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.06cm}|>{\raggedright\arraybackslash}p{6.43cm}|>{\raggedright\arraybackslash}p{5.31cm}|}
+\caption{Principaux points d'entrée de l'API}\label{tab:auto-78660}\\
+\hline
+\textbf{Méthode} & \textbf{Route} & \textbf{Finalité} \\ \hline
+POST & /api/auth/register & Créer un compte coopératif \\ \hline
+POST & /api/auth/login & Ouvrir une session \\ \hline
+GET/PUT & /api/auth/me & Lire ou modifier le profil \\ \hline
+GET/POST & /api/cooperative-requests & Lister admin ou créer une demande \\ \hline
+GET/PUT/DELETE & /api/cooperative-requests/\{id\} & Consulter, modifier ou supprimer \\ \hline
+PUT & /api/cooperative-requests/\{id\}/status & Modifier le statut admin \\ \hline
+GET & /api/cooperative-requests/\{id\}/activity & Lire l'historique \\ \hline
+GET/PUT/POST & /api/cooperative-requests/\{id\}/documents & Checklist, validation ou envoi \\ \hline
+GET & /api/me/notifications & Notifications de la coopérative \\ \hline
+GET & /api/admin/notifications & Notifications administratives \\ \hline
+GET/POST/PUT/DELETE & /api/admin/exhibitions & Gestion des expositions \\ \hline
+GET/POST/PUT/DELETE & /api/admin/documents & Gestion des documents utiles \\ \hline
+GET & /api/admin/cooperatives/export & Export Excel global \\ \hline
+\end{longtable}
+\section{Annexe C - Guide d'installation locale}
+1. Installer Node.js, PHP 8.2, Composer, SQL Server, SSMS et les pilotes PHP SQLSRV/PDO\_SQLSRV.
+
+2. Créer la base cooperative dans SSMS et exécuter les migrations dans l'ordre.
+
+3. Configurer apps/backend/.env à partir du modèle fourni.
+
+4. Installer les dépendances PHP avec Composer si nécessaire.
+
+5. Configurer apps/frontend/.env.local avec l'URL de l'API.
+
+6. Démarrer le backend PHP sur localhost:8000.
+
+7. Démarrer le frontend avec npm run dev pour le développement.
+
+8. Pour la démonstration, exécuter npm run build puis npm run start.
+
+\begin{tcolorbox}[colback=TaawounLight,colframe=TaawounGreen,boxrule=0.5pt,arc=2mm]
+Important
+Ne jamais publier les mots de passe, jetons ou identifiants réels dans le rapport, les captures ou le dépôt GitHub.
+\end{tcolorbox}
+
+\end{document}

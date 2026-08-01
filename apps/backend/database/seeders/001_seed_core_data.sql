@@ -71,9 +71,9 @@ BEGIN
 END
 GO
 
-IF NOT EXISTS (SELECT 1 FROM resources WHERE title = N'Procédure de création')
+IF NOT EXISTS (SELECT 1 FROM official_documents WHERE title = N'Procédure de création')
 BEGIN
-    INSERT INTO resources (title, description, file_path, meta, category, sort_order)
+    INSERT INTO official_documents (title, description, file_path, meta, category, sort_order)
     VALUES
         (N'Procédure de création', N'Les six étapes officielles et les pièces du dossier juridique.', N'/documents/procedure-creation-cooperative.pdf', N'PDF · 4 pages', N'Création', 1),
         (N'Demande d’approbation de la dénomination', N'Formulaire officiel avec trois propositions de nom et récépissé.', N'/documents/demande-approbation-denomination.pdf', N'PDF · 2 pages', N'Formulaire', 2),

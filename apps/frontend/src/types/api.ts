@@ -1,18 +1,26 @@
-export interface ApiResponse<T> { data: T; message?: string; }
+﻿export interface ApiResponse<T> { data: T; message?: string; }
 export interface ApiError { message: string; errors?: Record<string, string[]>; }
 
 export interface Exhibition {
   id: number;
   slug: string;
   title: string;
+  titleAr?: string | null;
   location: string;
+  locationAr?: string | null;
   region: string;
+  regionAr?: string | null;
   period: string;
+  periodAr?: string | null;
   category: string;
+  categoryAr?: string | null;
   summary: string;
+  summaryAr?: string | null;
   audience: string;
+  audienceAr?: string | null;
   status: "open" | "planned" | "closed";
   standApplicationsCloseAt: string | null;
+  imageUrl?: string | null;
   featured: boolean;
 }
 
@@ -22,12 +30,14 @@ export interface ExhibitionAgenda {
   benefits: Array<{ title: string; description: string }>;
 }
 
-export interface OfficialResource {
+export interface OfficialDocument {
+  id?: number;
   title: string;
   description: string;
   file: string;
   meta: string;
   category: string;
+  sortOrder?: number;
 }
 
 export interface CooperativeRequest {
@@ -35,7 +45,7 @@ export interface CooperativeRequest {
   cooperativeId: number;
   cooperativeName: string;
   requestType: string;
-  status: "draft" | "submitted" | "under_review" | "approved" | "rejected" | string;
+  status: "draft" | "submitted" | "under_review" | "documents_missing" | "awaiting_correction" | "approved" | "rejected" | string;
   submittedAt: string | null;
   address: string | null;
   membersCount: number | null;
@@ -46,6 +56,12 @@ export interface CooperativeRequest {
     categoryName?: string;
     region?: string;
     province?: string;
+    communeRurale?: string;
+    creationDate?: string;
+    onssaApproval?: string;
+    benefitedEquipment?: string;
+    equipmentNeeds?: string;
+    organism?: string;
     contactName?: string;
     phone?: string;
     email?: string;
@@ -73,4 +89,35 @@ export interface RequestDocumentChecklist {
   progress: number;
   complete: number;
   total: number;
+}
+
+export interface RequestActivityLog {
+  id: number;
+  requestId: number;
+  userId: number | null;
+  actorName: string;
+  actorRole: string | null;
+  action: "status_changed" | "document_status_changed" | "document_uploaded" | string;
+  field: string | null;
+  oldValue: string | null;
+  newValue: string | null;
+  note: string | null;
+  createdAt: string | null;
+  cooperativeName?: string | null;
+  isRead?: boolean;
+  readAt?: string | null;
+}
+
+export interface AuthUser {
+  id: number;
+  fullName: string;
+  email: string;
+  phone: string | null;
+  role: "admin" | "cooperative" | "agent" | string;
+  status: string;
+}
+
+export interface AuthPayload {
+  user: AuthUser;
+  token: string;
 }

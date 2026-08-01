@@ -1,0 +1,218 @@
+\chapter{Conception du système}
+\minitoc
+\thispagestyle{MyStyle}
+\clearpage
+\section{Introduction}
+La conception organise le système avant et pendant sa réalisation. Elle détermine comment les responsabilités sont réparties, comment les acteurs interagissent et comment les informations sont conservées. L'objectif est d'obtenir une base compréhensible, testable et évolutive.
+
+\section{Architecture générale}
+Taâwoun utilise une architecture en trois niveaux. Le navigateur exécute l'interface Next.js et envoie des requêtes HTTP à une API PHP. L'API applique les règles d'authentification et de métier, puis communique avec SQL Server. Cette séparation permet de faire évoluer l'interface sans mélanger la logique de données et de sécuriser les opérations sensibles côté serveur.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.75\textheight,keepaspectratio]{images/diagram-architecture.png}
+\caption{Architecture générale séparant frontend, API et base de données}
+\label{fig:auto-2}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.15cm}|>{\raggedright\arraybackslash}p{8.85cm}|>{\raggedright\arraybackslash}p{3.45cm}|}
+\caption{Architecture générale}\label{tab:auto-44445}\\
+\hline
+\textbf{Niveau} & \textbf{Responsabilité} & \textbf{Technologie} \\ \hline
+Présentation & Pages, navigation, formulaires, langue, responsive et retours utilisateur & Next.js / React / TypeScript \\ \hline
+Application & Authentification, validation, règles métier, fichiers, exports et autorisations & PHP 8.2 / MVC / API JSON \\ \hline
+Données & Persistance relationnelle, contraintes, historique et lectures & Microsoft SQL Server / SSMS \\ \hline
+\end{longtable}
+\section{Architecture MVC du backend}
+Le backend s'appuie sur le modèle MVC, complété par des services et des repositories. Les routes associent une URL et une méthode HTTP à un contrôleur. Le contrôleur vérifie le contexte, appelle un service et transforme le résultat en réponse JSON. Le service porte les règles métier : validation des statuts, propriété d'une demande, formats de fichiers ou construction d'un export. Le repository exécute les requêtes SQL et convertit les lignes en structures utilisables.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.10cm}|>{\raggedright\arraybackslash}p{4.69cm}|>{\raggedright\arraybackslash}p{8.02cm}|}
+\caption{Architecture MVC du backend}\label{tab:auto-41634}\\
+\hline
+\textbf{Couche} & \textbf{Rôle} & \textbf{Exemples dans Taâwoun} \\ \hline
+Routes & Déclarer les points d'entrée HTTP & Authentification, demandes, documents, expositions, notifications \\ \hline
+Contrôleurs & Gérer requête, autorisation et réponse & CooperativeRequestController, ExhibitionController \\ \hline
+Services & Appliquer les règles fonctionnelles & CooperativeRequestService, RequestDocumentService \\ \hline
+Repositories & Lire et écrire dans SQL Server & CooperativeRequestRepository, RequestActivityLogRepository \\ \hline
+Modèle de données & Garantir les relations et contraintes & Tables, clés étrangères, migrations \\ \hline
+\end{longtable}
+\section{Diagramme de cas d'utilisation}
+Le diagramme distingue trois acteurs. Le visiteur consulte le portail. L'utilisateur coopérative s'authentifie, gère ses demandes et ses documents. L'administrateur examine les dossiers, contrôle les pièces et administre les contenus. Les opérations sensibles sont liées à une vérification de rôle et, pour la coopérative, à une vérification de propriété.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/diagram-use-cases-global.png}
+\caption{Vue globale des cas d'utilisation de Taâwoun}
+\label{fig:use-cases-global}
+\vspace{0.3cm}
+\raggedright\textit{Source : élaboration personnelle.}
+\end{figure}
+\clearpage
+
+La vue globale est complétée par deux diagrammes détaillés. Le premier présente les actions disponibles dans l'espace coopérative. Le second décrit les responsabilités réservées à l'administration.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth,height=0.76\textheight,keepaspectratio]{images/diagram-use-cases-cooperative.png}
+\caption{Cas d'utilisation de l'espace coopérative}
+\label{fig:use-cases-cooperative}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth,height=0.76\textheight,keepaspectratio]{images/diagram-use-cases-admin.png}
+\caption{Cas d'utilisation de l'espace administrateur}
+\label{fig:use-cases-admin}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\section{Diagramme de classes et modèle du domaine}
+Le domaine fonctionnel comprend les utilisateurs et leurs rôles, les coopératives, les demandes, les documents, les événements d'activité, les notifications lues, les expositions et les documents officiels. Une demande appartient à un compte coopératif et référence une coopérative. Plusieurs documents et plusieurs événements d'activité peuvent être associés à la même demande.
+
+Dans l'implémentation, certaines informations variables du formulaire sont conservées dans une charge JSON au niveau de cooperative\_requests, tandis que les informations structurantes sont également enregistrées dans cooperatives. Cette combinaison facilite l'évolution du formulaire, mais demande une validation rigoureuse et une stratégie de migration si les champs deviennent critiques.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.78\textheight,keepaspectratio]{images/diagram-classes-users-requests.png}
+\caption{Diagramme de classes -- utilisateurs et demandes}
+\label{fig:diagramme-classes-utilisateurs-demandes}
+\vspace{0.3cm}
+\raggedright\textit{Source : élaboration personnelle.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.78\textheight,keepaspectratio]{images/diagram-classes-referentials-content.png}
+\caption{Diagramme de classes -- référentiels et contenus publics}
+\label{fig:diagramme-classes-referentiels-contenus}
+\vspace{0.3cm}
+\raggedright\textit{Source : élaboration personnelle.}
+\end{figure}
+\clearpage
+
+\section{Diagrammes de séquence}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-login.png}
+\caption{Séquence de connexion}
+\label{fig:sequence-connexion}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-create-request.png}
+\caption{Séquence de création d'une demande}
+\label{fig:sequence-creation-demande}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-upload-document.png}
+\caption{Séquence de téléversement}
+\label{fig:sequence-televersement}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-admin-validation.png}
+\caption{Séquence de validation}
+\label{fig:sequence-validation-administrative}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{images/sequence-export-excel.png}
+\caption{Séquence d'export}
+\label{fig:sequence-export-excel}
+\end{figure}
+\textit{Source : élaboration personnelle.}
+
+\section{Conception de la base de données}
+La base cooperative regroupe les données de sécurité, de suivi, de contenu et d'exploitation. Des migrations successives ont ajouté les jetons, les journaux d'activité, les lectures de notifications, les images d'exposition et les champs arabes. Cette approche permet de faire évoluer une base existante sans recréer l'ensemble du schéma.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.78\textheight,keepaspectratio]{images/model-relational-security-requests.png}
+\caption{Modèle relationnel -- sécurité et demandes coopératives}
+\label{fig:modele-relationnel-securite-demandes}
+\vspace{0.3cm}
+\raggedright\textit{Source : élaboration personnelle.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.78\textheight,keepaspectratio]{images/model-relational-referentials-content.png}
+\caption{Modèle relationnel -- référentiels et contenus publics}
+\label{fig:modele-relationnel-referentiels-contenus}
+\vspace{0.3cm}
+\raggedright\textit{Source : élaboration personnelle.}
+\end{figure}
+\clearpage
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.20cm}|>{\raggedright\arraybackslash}p{9.60cm}|}
+\caption{Conception de la base de données}\label{tab:auto-498}\\
+\hline
+\textbf{Table} & \textbf{Rôle} \\ \hline
+roles & Profils admin, cooperative et agent. \\ \hline
+users & Comptes, identité, contact, hash de mot de passe et statut. \\ \hline
+auth\_tokens & Jetons hachés, expiration et révocation. \\ \hline
+cooperatives & Informations structurées de la coopérative. \\ \hline
+cooperative\_requests & Demande, propriétaire, statut, payload et dates. \\ \hline
+request\_documents & Type de pièce, chemin, statut et date d'envoi. \\ \hline
+request\_activity\_logs & Historique des statuts, pièces et notes. \\ \hline
+notification\_reads & Association entre activité lue et utilisateur. \\ \hline
+exhibitions & Contenu FR/AR, état, mise en avant et image facultative. \\ \hline
+exhibition\_applications & Candidatures publiques avec référence. \\ \hline
+official\_documents & Documents utiles téléchargeables. \\ \hline
+regions / provinces / categories & Référentiels territoriaux et sectoriels. \\ \hline
+\end{longtable}
+\section{Dictionnaire de données - extrait}
+{\scriptsize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.57cm}|>{\raggedright\arraybackslash}p{2.04cm}|>{\raggedright\arraybackslash}p{4.72cm}|>{\raggedright\arraybackslash}p{4.47cm}|}
+\caption{Dictionnaire de données - extrait}\label{tab:auto-94755}\\
+\hline
+\textbf{Table.champ} & \textbf{Type logique} & \textbf{Description} & \textbf{Règle} \\ \hline
+users.email & Texte & Adresse utilisée pour la connexion & Unique et obligatoire \\ \hline
+users.password\_hash & Texte & Empreinte sécurisée du mot de passe & Jamais exposée au frontend \\ \hline
+cooperative\_requests.status & Énumération & État courant du dossier & Valeur contrôlée par le service \\ \hline
+cooperative\_requests.payload & JSON & Données complémentaires du formulaire & Validées avant sauvegarde \\ \hline
+request\_documents.status & Énumération & Manquant, reçu, valide, à corriger & Modifiable par admin \\ \hline
+request\_activity\_logs.note & Texte & Observation de correction ou suivi & Facultative, visible selon contexte \\ \hline
+notification\_reads.read\_at & Date/heure & Moment de lecture & Unique par activité/utilisateur \\ \hline
+exhibitions.image\_url & Chemin public & Image facultative de l'événement & JPG, PNG ou WebP \\ \hline
+exhibitions.title\_ar & Texte arabe & Titre spécifique à la langue arabe & Facultatif avec repli français \\ \hline
+\end{longtable}
+}
+\section{Conception des interfaces}
+L'identité visuelle s'appuie sur un vert foncé évoquant la confiance et le territoire, un orange pour les actions et une couleur crème pour les fonds. Le logo Taâwoun est utilisé comme repère de navigation. Sur les espaces connectés, un clic sur la marque permet de revenir à l'accueil, tandis que la navigation mobile conserve un accès clair au tableau de bord ou à Mon dossier.
+
+Les cartes d'exposition utilisent une zone visuelle stable. Lorsqu'une image est disponible, elle s'affiche dans cette zone. Lorsqu'aucune image n'a été fournie, la carte conserve un cadre coloré plutôt que d'utiliser une image générique. Ce choix respecte le contenu réel et évite qu'un nouvel événement sans photo ne modifie les autres cartes.
+
+En arabe, le sens global passe en RTL, mais les numéros de téléphone restent en LTR. La langue enregistrée est appliquée avant l'affichage afin d'éviter un passage visible du français vers l'arabe. Les libellés de documents et les informations propres aux expositions disposent de traductions dédiées.
+
+\section{Sécurité et autorisations}
+• Les mots de passe sont hachés côté serveur.
+
+• Les jetons d'authentification sont stockés sous forme d'empreinte et peuvent être révoqués.
+
+• Les routes administratives refusent les comptes coopératifs.
+
+• Une coopérative ne peut consulter, modifier, supprimer ou téléverser que pour ses propres demandes.
+
+• Les notifications coopératives sont filtrées par propriétaire et par type d'activité administrative.
+
+• Les fichiers sont contrôlés par extension, type MIME et taille avant stockage.
+
+• Les identifiants techniques ne sont pas utilisés comme référence publique lorsque ce n'est pas nécessaire.
+
+\section{Conclusion}
+La conception traduit les besoins en une architecture modulaire et en relations de données cohérentes. Elle fournit un cadre pour la réalisation et les tests. Le chapitre suivant présente les choix technologiques et les fonctions effectivement mises en œuvre.
+

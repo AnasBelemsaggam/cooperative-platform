@@ -1,0 +1,32 @@
+@startuml
+title Vue globale des cas d'utilisation de Taâwoun
+
+left to right direction
+scale max 2100 width
+skinparam dpi 180
+skinparam pageMargin 12
+skinparam shadowing false
+skinparam actorStyle stickman
+skinparam nodesep 45
+skinparam ranksep 55
+
+actor "Visiteur" as Visitor
+actor "Utilisateur\ncoopérative" as CooperativeUser
+actor "Administrateur" as Admin
+
+rectangle "Plateforme Taâwoun" {
+  usecase "Accéder au portail public\nConsulter les contenus, créer un compte\net se connecter" as UC_Public
+  usecase "Utiliser l'espace coopératif\nCréer et suivre les demandes, gérer le profil\net consulter les notifications" as UC_Coop
+  usecase "Utiliser l'espace d'administration\nExaminer les demandes, gérer les contenus\net exporter les données" as UC_Admin
+
+  UC_Public -[hidden]right-> UC_Coop
+  UC_Coop -[hidden]right-> UC_Admin
+}
+
+Visitor --> UC_Public
+CooperativeUser --> UC_Coop
+Admin --> UC_Admin
+
+Visitor -[hidden]right-> CooperativeUser
+CooperativeUser -[hidden]right-> Admin
+@enduml

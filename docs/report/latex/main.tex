@@ -1,0 +1,133 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Ce préambule fonctionne avec pdfLaTeX, XeLaTeX et LuaLaTeX.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[french,english]{babel}
+  \usepackage{newtxtext}
+  \usepackage{newtxmath}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{TeX Gyre Termes}}
+  \IfFontExistsTF{Arial}
+    {\setsansfont{Arial}}
+    {\setsansfont{TeX Gyre Heros}}
+  \usepackage{polyglossia}
+  \setmainlanguage{french}
+  \setotherlanguage{english}
+\fi
+
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.4cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{minitoc}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{TaawounGreen}{HTML}{17483F}
+\definecolor{TaawounGreenTwo}{HTML}{2F7161}
+\definecolor{TaawounOrange}{HTML}{E77A47}
+\definecolor{TaawounLight}{HTML}{EAF3EF}
+\definecolor{EMSIblue}{HTML}{41A9D8}
+
+\setstretch{1.18}
+\setlength{\emergencystretch}{2em}
+\Urlmuskip=0mu plus 1mu\relax
+\setlength{\parindent}{0.65cm}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=1.1cm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.1cm,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.18}
+% Garde les tableaux dans la largeur imprimable, y compris leurs bordures.
+\setlength{\tabcolsep}{4pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{TaawounGreen}\centering}
+  {\color{TaawounOrange}\large CHAPITRE \thechapter}
+  {0.5em}
+  {\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{TaawounGreen}}
+  {\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{TaawounGreenTwo}}
+  {\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\fancyhead[L]{\small EMSI - Rapport de stage}
+\fancyhead[R]{\small Taâwoun}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{MyStyle}{
+  \fancyhf{}
+  \fancyhead[L]{\small EMSI - Rapport de stage}
+  \fancyhead[R]{\small Taâwoun}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=TaawounGreen},
+  justification=centering
+}
+\hypersetup{
+  pdftitle={Conception et réalisation de Taâwoun},
+  pdfauthor={Anas Belemsaggam},
+  pdfsubject={Rapport de stage EMSI - ORMVAO Ouarzazate}
+}
+
+\begin{document}
+\dominitoc
+\input{00-CoverPage}
+
+\pagenumbering{roman}
+\input{01-AvantPropos}
+\input{02-Dedicace}
+\input{03-Remerciement}
+\input{04-Abstract}
+\input{05-Resume}
+\input{06-Glossaire}
+
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{Liste des figures}
+\listoffigures
+\clearpage
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\input{07-IntroductionGeneral}
+\input{08-Chapitre1}
+\input{09-Chapitre2}
+\input{10-Chapitre3}
+\input{11-Chapitre4}
+\input{12-ConclusionGeneral}
+\input{13-Bibliography}
+\input{14-Appendices}
+\end{document}

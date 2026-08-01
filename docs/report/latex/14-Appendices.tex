@@ -1,0 +1,168 @@
+\chapter*{Annexes techniques}
+\markboth{Annexes techniques}{}
+\addcontentsline{toc}{chapter}{Annexes techniques}
+\thispagestyle{MyStyle}
+\appendix
+\renewcommand{\thesection}{A.\arabic{section}}
+\section{Annexe A - Scripts de base de données}
+Le dossier apps/backend/database contient sept migrations et deux seeders. Pour une nouvelle base, exécuter le schéma principal, puis les migrations de jetons, d'activité, de lecture des notifications, de renommage des ressources, d'image d'exposition et de contenu arabe. Le seeder principal ajoute les référentiels ; le seeder de présentation est facultatif.
+
+\begingroup
+\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.25cm}|>{\raggedright\arraybackslash}p{7.35cm}|>{\raggedright\arraybackslash}p{5.05cm}|}
+\caption{Scripts de migration de la base de données}\label{tab:auto-4966}\\
+\hline
+\textbf{Ordre} & \textbf{Fichier} & \textbf{Objet} \\ \hline
+1 & 001\_create\_core\_schema.sql & Base cooperative et tables principales \\ \hline
+2 & 002\_create\_auth\_tokens.sql & Sessions et révocation \\ \hline
+3 & 003\_create\_request\_activity\_logs.sql & Historique des actions \\ \hline
+4 & 004\_create\_notification\_reads.sql & Lecture des notifications \\ \hline
+5 & \path{005_rename_resources_to_official_documents.sql} & Normalisation des documents utiles \\ \hline
+6 & 006\_add\_exhibition\_image\_url.sql & Image facultative \\ \hline
+7 & 007\_add\_exhibition\_arabic\_fields.sql & Champs arabes \\ \hline
+8 & 001\_seed\_core\_data.sql & Rôles et données initiales \\ \hline
+9 & 002\_seed\_presentation\_data.sql & Données de démonstration facultatives \\ \hline
+\end{longtable}
+\endgroup
+\section{Annexe B - Principaux points d'entrée API}
+\begingroup
+\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.65cm}|>{\raggedright\arraybackslash}p{6.25cm}|>{\raggedright\arraybackslash}p{4.75cm}|}
+\caption{Principaux points d'entrée de l'API}\label{tab:auto-78660}\\
+\hline
+\textbf{Méthode} & \textbf{Route} & \textbf{Finalité} \\ \hline
+POST & /api/auth/register & Créer un compte coopératif \\ \hline
+POST & /api/auth/login & Ouvrir une session \\ \hline
+GET, PUT & /api/auth/me & Lire ou modifier le profil \\ \hline
+GET, POST & /api/cooperative-requests & Lister admin ou créer une demande \\ \hline
+GET, PUT, DELETE & /api/cooperative-requests/\{id\} & Consulter, modifier ou supprimer \\ \hline
+PUT & /api/cooperative-requests/\{id\}/status & Modifier le statut admin \\ \hline
+GET & /api/cooperative-requests/\{id\}/activity & Lire l'historique \\ \hline
+GET, PUT, POST & /api/cooperative-requests/\{id\}/documents & Checklist, validation ou envoi \\ \hline
+GET & /api/me/notifications & Notifications de la coopérative \\ \hline
+GET & /api/admin/notifications & Notifications administratives \\ \hline
+GET, POST, PUT, DELETE & /api/admin/exhibitions & Gestion des expositions \\ \hline
+GET, POST, PUT, DELETE & /api/admin/documents & Gestion des documents utiles \\ \hline
+GET & /api/admin/cooperatives/export & Export Excel global \\ \hline
+\end{longtable}
+\endgroup
+\section{Annexe C - Guide d'installation locale}
+1. Installer Node.js, PHP 8.2, Composer, SQL Server, SSMS et les pilotes PHP SQLSRV et PDO\_SQLSRV.
+
+2. Créer la base cooperative dans SSMS et exécuter les migrations dans l'ordre.
+
+3. Configurer apps/backend/.env à partir du modèle fourni.
+
+4. Installer les dépendances PHP avec Composer si nécessaire.
+
+5. Configurer apps/frontend/.env.local avec l'URL de l'API.
+
+6. Démarrer le backend PHP sur localhost:8000.
+
+7. Démarrer le frontend avec npm run dev pour le développement.
+
+8. Pour la démonstration, exécuter npm run build puis npm run start.
+
+\begin{tcolorbox}[colback=TaawounLight,colframe=TaawounGreen,boxrule=0.5pt,arc=2mm]
+Important
+Ne jamais publier les mots de passe, jetons ou identifiants réels dans le rapport, les captures ou le dépôt GitHub.
+\end{tcolorbox}
+
+\clearpage
+\section{Annexe D - Interfaces complémentaires}
+Cette annexe rassemble les écrans secondaires qui complètent les interfaces essentielles présentées dans le chapitre de réalisation.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-home-fr-part-2.png}
+\par\smallskip
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-home-fr-part-3.png}
+\caption{Accueil en français : services, mission, programmes et produits}
+\label{fig:appendix-home-fr-services-products}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-home-fr-part-4.png}
+\par\smallskip
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-home-ar-part-1.png}
+\caption{Fin de l'accueil en français et présentation principale en arabe}
+\label{fig:appendix-home-fr-footer-ar-intro}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-home-ar-part-2.png}
+\par\smallskip
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-home-ar-part-3.png}
+\caption{Accueil en arabe : services, mission, programmes et produits}
+\label{fig:appendix-home-ar-services-products}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-home-ar-part-4.png}
+\par\smallskip
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-products-part-1.png}
+\caption{Fin de l'accueil en arabe et présentation publique des produits}
+\label{fig:appendix-home-ar-footer-products-intro}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-products-part-2.png}
+\par\smallskip
+\includegraphics[width=0.92\textwidth,height=0.35\textheight,keepaspectratio]{images/interface-products-part-3.png}
+\caption{Détail des filières et activités coopératives régionales}
+\label{fig:appendix-products-details}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/interface-public-documents.png}
+\small (a) Documents utiles
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/exposition-public-image-upload.png}
+\small (b) Expositions publiques
+\end{minipage}
+\caption{Interfaces publiques des documents et des expositions}
+\label{fig:appendix-public-documents-exhibitions}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/interface-user-profile.png}
+\small (a) Profil coopératif
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/interface-admin-documents.png}
+\small (b) Documents administratifs
+\end{minipage}
+\caption{Gestion du profil coopératif et des documents administratifs}
+\label{fig:appendix-profile-admin-documents}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/interface-admin-administrators.png}
+\small (a) Comptes administrateurs
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/interface-admin-notifications.png}
+\small (b) Notifications
+\end{minipage}
+\caption{Gestion des administrateurs et centre de notifications}
+\label{fig:appendix-admin-accounts-notifications}
+\end{figure}
+
+\clearpage

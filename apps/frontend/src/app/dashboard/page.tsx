@@ -1,17 +1,5 @@
-import { Dashboard } from "@/features/dashboard/components/dashboard";
-import { api } from "@/lib/api/client";
-import type { ApiResponse, CooperativeRequest } from "@/types/api";
+import { AdminDashboardClient } from "@/features/dashboard/components/admin-dashboard-client";
 
-async function getRequests(): Promise<CooperativeRequest[]> {
-  try {
-    const response = await api.get<ApiResponse<CooperativeRequest[]>>("/cooperative-requests");
-    return response.data;
-  } catch {
-    return [];
-  }
-}
-
-export default async function DashboardPage() {
-  const requests = await getRequests();
-  return <Dashboard requests={requests} />;
+export default function DashboardPage() {
+  return <AdminDashboardClient />;
 }

@@ -128,7 +128,7 @@ CREATE TABLE exhibition_applications (
 );
 GO
 
-CREATE TABLE resources (
+CREATE TABLE official_documents (
     id INT IDENTITY(1,1) PRIMARY KEY,
     title NVARCHAR(220) NOT NULL,
     description NVARCHAR(700) NOT NULL,
